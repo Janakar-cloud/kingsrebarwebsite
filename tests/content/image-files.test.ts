@@ -37,6 +37,15 @@ function dimensions(file: string): { width: number; height: number } {
   throw new Error(`Unsupported or unreadable image: ${file}`);
 }
 
+/** Every file under public/images, as a path relative to that folder. */
+function imageFiles(dir: string, prefix = ""): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? imageFiles(path.join(dir, entry.name), `${prefix}${entry.name}/`)
+      : [`${prefix}${entry.name}`],
+  );
+}
+
 function collect(value: unknown, found: ImageAsset[] = []): ImageAsset[] {
   if (Array.isArray(value)) value.forEach((item) => collect(item, found));
   else if (typeof value === "object" && value !== null) {
@@ -61,14 +70,14 @@ describe("image files", () => {
   });
 
   it("has no unused images in public/images", () => {
-    const used = new Set(declared.map((image) => path.basename(image.src)));
-    const unused = readdirSync(imagesDir).filter((file) => !used.has(file));
+    const used = new Set(declared.map((image) => image.src.replace("/images/", "")));
+    const unused = imageFiles(imagesDir).filter((file) => !used.has(file));
     assert.deepEqual(unused, [], "delete these or reference them from content");
   });
 
   it("keeps every image under 500 KB, except the process illustrations", () => {
-    const large = readdirSync(imagesDir)
-      .filter((file) => !file.startsWith("process-"))
+    const large = imageFiles(imagesDir)
+      .filter((file) => !path.basename(file).startsWith("process-"))
       .map((file) => [file, readFileSync(path.join(imagesDir, file)).length] as const)
       .filter(([, size]) => size > 900_000);
     assert.deepEqual(large, [], "compress these before shipping");

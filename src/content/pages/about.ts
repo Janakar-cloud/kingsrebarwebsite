@@ -10,15 +10,15 @@ export const about = {
   } satisfies PageMeta,
   title: "About Kings Rebar",
   intro:
-    "Kings Rebar is a rebar detailing and estimation company established in 2015. The company was founded by K. Vigneshwaran and Bala Vigneshwaran and is headquartered in Aruppukottai, Tamil Nadu.",
+    "Kings Rebar is a rebar detailing and estimation company established in 2015. The company was founded by K. Vigneshwaran and Bala Mani and is headquartered in Aruppukottai, Tamil Nadu.",
   summary:
-    "Kings Rebar is a rebar detailing and estimation company established in 2015. The company was founded by K. Vigneshwaran and Bala Vigneshwaran and is headquartered in Aruppukottai, Tamil Nadu.",
+    "Kings Rebar is a rebar detailing and estimation company established in 2015. The company was founded by K. Vigneshwaran and Bala Mani and is headquartered in Aruppukottai, Tamil Nadu.",
   heroImage: {
-    src: "/images/founder-vigneshwaran.jpg",
-    alt: "K. Vigneshwaran, founder of Kings Rebar",
-    width: 768,
-    height: 1344,
-    objectPosition: "50% 12%",
+    src: "/images/about-hero-yard.jpg",
+    alt: "Assembled steel reinforcement cages in a rebar fabrication workshop",
+    width: 1280,
+    height: 720,
+    objectPosition: "50% 50%",
   } satisfies ImageAsset,
   history: {
     heading: "Our story",
@@ -26,6 +26,33 @@ export const about = {
       "Kings Rebar supports construction projects with reinforcement shop drawings and quantity take-offs. The team works from project drawings and specifications supplied by the client.",
       "The company’s work focuses on making project information clear and useful for the teams responsible for planning and coordinating reinforcement work.",
       "Kings Rebar began in Aruppukottai and has grown to include offices in Salem, Karur, Cheyyar, and Coimbatore. Its work includes rebar detailing and estimation for clients in the United States and the United Kingdom.",
+    ],
+  },
+  memberships: {
+    heading: "Associations",
+    intro:
+      "Kings Rebar is a member of the Tilt-Up Concrete Association and the Rebar Detailing Association.",
+    items: [
+      {
+        name: "Tilt-Up Concrete Association",
+        body: "The Tilt-Up Concrete Association is the international trade association for tilt-up concrete construction. Founded in 1986, it brings together architects, engineers, contractors, and suppliers who design and build with tilt-up. Kings Rebar holds a company membership.",
+        image: {
+          src: "/images/tca-member.png",
+          alt: "Tilt-Up Concrete Association member company logo",
+          width: 480,
+          height: 302,
+        } satisfies ImageAsset,
+      },
+      {
+        name: "Rebar Detailing Association",
+        body: "The Rebar Detailing Association is a professional group for detailers, engineers, contractors, and suppliers in the rebar industry. Members meet to share detailing practice, training, and questions about the work. Kings Rebar is a member.",
+        image: {
+          src: "/images/redea.png",
+          alt: "Rebar Detailing Association logo",
+          width: 306,
+          height: 246,
+        } satisfies ImageAsset,
+      },
     ],
   },
   founder: {

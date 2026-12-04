@@ -6,7 +6,7 @@
  */
 @layer tokens {
   :root {
-    /* Primitive palette: blued steel, concrete and an oxide accent. */
+    /* Primitive palette: blued steel, concrete and a signal-blue accent. */
     --steel-950: #0b0f12;
     --steel-900: #0e1317;
     --steel-850: #161d23;
@@ -24,9 +24,10 @@
     --concrete-600: #4f5862;
     --concrete-900: #15191d;
 
-    --oxide-300: #f08a5a;
-    --oxide-500: #e0672f;
-    --oxide-700: #a3421a;
+    /* Kept as --oxide-* for existing references; values are electric blue. */
+    --oxide-300: #4cc2ff;
+    --oxide-500: #1e9eff;
+    --oxide-700: #0a62b8;
 
     /* Semantic colours: light tone (default). */
     --color-bg: var(--concrete-50);

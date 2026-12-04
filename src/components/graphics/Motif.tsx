@@ -69,7 +69,7 @@ function Mesh({ id }: { id: string }) {
         [362, 290],
         [300, 228],
       ].map(([cx, cy]) => (
-        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" fill="#e0672f" />
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" fill="#1e9eff" />
       ))}
     </g>
   );
@@ -91,7 +91,7 @@ function CrossSections() {
           <circle cx={cx} cy={cy} r={r} fill="#1d262e" stroke="#5d6a76" strokeWidth="1.5" />
           <circle cx={cx} cy={cy} r={r + 7} fill="none" stroke="#a3aeb8" strokeOpacity="0.22" strokeWidth="1" />
           <circle cx={cx} cy={cy} r={r * 0.62} fill="none" stroke="#a3aeb8" strokeOpacity="0.14" />
-          {i === 0 && <circle cx={cx} cy={cy} r={r + 18} fill="none" stroke="#e0672f" strokeWidth="2" />}
+          {i === 0 && <circle cx={cx} cy={cy} r={r + 18} fill="none" stroke="#1e9eff" strokeWidth="2" />}
         </g>
       ))}
     </g>
@@ -109,7 +109,7 @@ function Measure({ id }: { id: string }) {
         <line x1="60" y1="96" x2="540" y2="96" />
       </g>
       <Bar id={id} x={60} y={188} length={480} thickness={44} />
-      <g stroke="#e0672f" strokeWidth="2" fill="none">
+      <g stroke="#1e9eff" strokeWidth="2" fill="none">
         <path d="M60 268v40M540 268v40M60 288h480" />
         <path d="M72 280l-12 8 12 8M528 280l12 8-12 8" />
       </g>
@@ -128,12 +128,12 @@ function Signal() {
         <path
           key={r}
           d={`M${300 - r} ${300} A ${r} ${r} 0 0 1 ${300 + r} ${300}`}
-          stroke={i === 1 ? "#e0672f" : "#a3aeb8"}
+          stroke={i === 1 ? "#1e9eff" : "#a3aeb8"}
           strokeOpacity={i === 1 ? 1 : 0.35 - i * 0.04}
           strokeWidth={i === 1 ? 3 : 2}
         />
       ))}
-      <circle cx="300" cy="300" r="10" fill="#e0672f" />
+      <circle cx="300" cy="300" r="10" fill="#1e9eff" />
     </g>
   );
 }

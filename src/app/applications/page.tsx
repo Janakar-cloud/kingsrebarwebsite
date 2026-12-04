@@ -20,6 +20,7 @@ export default function ApplicationsPage() {
         summary={applications.summary}
         motif={routeMotifs[routes.applications]}
         image={applications.heroImage}
+        fullBleed
       />
 
       {shouldRender(applications.items) && (

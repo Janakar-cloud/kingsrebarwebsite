@@ -3,7 +3,8 @@
   overflow: hidden;
   padding-block: var(--space-5) var(--space-6);
   background:
-    radial-gradient(120% 90% at 85% 10%, rgb(224 103 47 / 0.1), transparent 55%),
+    radial-gradient(120% 90% at 78% 18%, rgb(30 158 255 / 0.14), transparent 55%),
+    radial-gradient(80% 60% at 20% 80%, rgb(30 158 255 / 0.05), transparent 50%),
     var(--steel-950);
   color: var(--color-fg);
 }
@@ -14,10 +15,75 @@
   align-items: center;
 }
 
+/*
+ * Full-bleed opening: the photograph runs to the edges of the band and a scrim
+ * carries it back into the page background so the copy keeps its contrast.
+ */
+.bleedHero {
+  padding-block: var(--space-7) var(--space-8);
+  min-height: min(34rem, 78svh);
+  display: grid;
+  align-items: center;
+  /* Flat ground so the scrim meets the band edge without a seam. */
+  background: var(--steel-950);
+}
+
+.bleedMedia {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(66%, 70rem);
+  z-index: 0;
+}
+
+.bleedScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.6) 10%, rgb(11 15 18 / 0.14) 34%, transparent 60%),
+    linear-gradient(180deg, rgb(11 15 18 / 0.22) 0%, transparent 30%, rgb(11 15 18 / 0.22) 100%);
+}
+
+.bleedGrid {
+  position: relative;
+  z-index: 1;
+}
+
+.bleedHero .text {
+  max-width: 44rem;
+}
+
+.bleedTitle {
+  max-width: 11ch;
+  font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5rem);
+  line-height: 1;
+}
+
+@media (max-width: 59.99rem) {
+  .bleedHero {
+    min-height: 0;
+  }
+
+  .bleedMedia {
+    inset: 0;
+    width: 100%;
+  }
+
+  .bleedScrim {
+    background:
+      linear-gradient(180deg, rgb(11 15 18 / 0.72) 0%, rgb(11 15 18 / 0.86) 55%, var(--steel-950) 100%),
+      linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.5) 100%);
+  }
+}
+
 @media (min-width: 60rem) {
   .grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: var(--space-8);
+  }
+
+  .storyGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+    align-items: center;
   }
 }
 
@@ -34,11 +100,21 @@
   .visual {
     margin-top: var(--space-6);
   }
+
+  .storyVisual {
+    margin-top: 0;
+  }
 }
 
 .title {
   margin-bottom: var(--space-5);
   max-width: 14ch;
+}
+
+.storyGrid .title {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 1.4rem + 3.2vw, 4.25rem);
+  line-height: 1.02;
 }
 
 .visual {
@@ -51,12 +127,45 @@
   box-shadow: var(--shadow-lg);
 }
 
+.storyVisual {
+  aspect-ratio: 4 / 3;
+  overflow: visible;
+  background:
+    radial-gradient(70% 70% at 50% 55%, rgb(30 158 255 / 0.08), transparent 70%),
+    var(--steel-900);
+}
+
+.storyVisual .parallax {
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.storyVisual .photo {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.liveVisual::after {
+  display: none;
+}
+
+.liveVisual .parallax {
+  inset: 0;
+  animation: none;
+}
+
 .visual::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, transparent 55%, rgb(11 15 18 / 0.55));
   pointer-events: none;
+  border-radius: inherit;
+}
+
+.storyVisual::after {
+  background: linear-gradient(180deg, transparent 62%, rgb(11 15 18 / 0.45));
 }
 
 .parallax {
@@ -74,11 +183,59 @@
   object-fit: cover;
 }
 
+.badge {
+  position: absolute;
+  z-index: 2;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 3.5rem);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(238 241 243 / 0.28);
+  border-radius: var(--radius-pill);
+  background: rgb(14 19 23 / 0.72);
+  color: var(--steel-100);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.spark {
+  position: absolute;
+  z-index: 3;
+  right: -0.55rem;
+  bottom: -0.55rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--steel-100);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  filter: drop-shadow(0 0 0.35rem rgb(238 241 243 / 0.55));
+  pointer-events: none;
+}
+
 @media (max-width: 59.99rem) {
   .visual {
     aspect-ratio: 16 / 9;
     max-height: 16rem;
     width: 100%;
+  }
+
+  .storyVisual {
+    max-height: 18rem;
+  }
+
+  .badge {
+    font-size: 0.6rem;
+    padding: 0.4rem 0.7rem;
+    left: 0.65rem;
+    bottom: 0.65rem;
   }
 }
 
@@ -89,6 +246,10 @@
       animation: hero-drift linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
+    }
+
+    .storyVisual .parallax {
+      animation: none;
     }
 
     @keyframes hero-drift {

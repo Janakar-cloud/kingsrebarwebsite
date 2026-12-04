@@ -19,6 +19,7 @@ export default function CareersPage() {
         summary={careers.summary}
         motif={routeMotifs[routes.careers]}
         image={careers.heroImage}
+        fullBleed
       />
 
       {shouldRender(careers.learn.paragraphs) && (

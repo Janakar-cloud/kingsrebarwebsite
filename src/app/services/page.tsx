@@ -25,6 +25,7 @@ export default function ServicesPage() {
         summary={services.summary}
         motif={routeMotifs[routes.services]}
         image={services.heroImage}
+        fullBleed
       />
 
       <Section labelledBy="detailing-heading">

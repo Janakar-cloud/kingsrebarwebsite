@@ -62,7 +62,7 @@ export default async function OpenGraphImage() {
               height: 6,
               marginTop: 36,
               borderRadius: 4,
-              background: "#e0672f",
+              background: "#1e9eff",
             }}
           />
           <div

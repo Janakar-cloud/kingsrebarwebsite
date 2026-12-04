@@ -50,24 +50,3 @@ const securityHeaders = [
   ...(isProduction ? [{ key: "Content-Security-Policy", value: contentSecurityPolicy() }] : []),
 ];
 
-const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  reactCompiler: true,
-  poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
-  async redirects() {
-    return [
-      { source: "/products", destination: "/services", permanent: true },
-      { source: "/quality-responsibility", destination: "/careers", permanent: true },
-      { source: "/quality-and-responsibility", destination: "/careers", permanent: true },
-    ];
-  },
-};
-
-export default nextConfig;

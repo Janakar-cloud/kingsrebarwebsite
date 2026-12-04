@@ -17,10 +17,10 @@ export function SteelDefs({ id }: { id: string }) {
         <path d="M2 60 L14 0" stroke="#ffffff" strokeOpacity="0.09" strokeWidth="3.5" />
       </pattern>
       <linearGradient id={`${id}-oxide`} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#e0672f" stopOpacity="0" />
-        <stop offset="0.45" stopColor="#e0672f" stopOpacity="0.95" />
-        <stop offset="0.7" stopColor="#f08a5a" />
-        <stop offset="1" stopColor="#e0672f" stopOpacity="0" />
+        <stop offset="0" stopColor="#1e9eff" stopOpacity="0" />
+        <stop offset="0.45" stopColor="#1e9eff" stopOpacity="0.95" />
+        <stop offset="0.7" stopColor="#4cc2ff" />
+        <stop offset="1" stopColor="#1e9eff" stopOpacity="0" />
       </linearGradient>
       <pattern id={`${id}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
         <path d="M40 0H0V40" fill="none" stroke="#a3aeb8" strokeOpacity="0.09" strokeWidth="1" />

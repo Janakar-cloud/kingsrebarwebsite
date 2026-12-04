@@ -35,6 +35,7 @@ export default function ContactPage() {
         summary={contact.summary}
         motif={routeMotifs[routes.contact]}
         image={contact.heroImage}
+        fullBleed
       />
 
       <Section>

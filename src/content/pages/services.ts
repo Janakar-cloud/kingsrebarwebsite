@@ -13,12 +13,11 @@ export const services = {
   summary:
     "Kings Rebar provides rebar detailing and estimation support for construction projects. The work is prepared from project drawings, specifications, and requirements supplied by the client.",
   heroImage: {
-    src: "/images/kr-services.jpg",
+    src: "/images/kr-services-hero.jpg",
     alt: "A person pointing at a construction dashboard on a monitor at a job site",
     width: 1024,
-    height: 445,
-    // A banner with its headline baked into the picture, so the frame must not crop it.
-    showWhole: true,
+    height: 315,
+    objectPosition: "62% 45%",
   } satisfies ImageAsset,
   detailing: {
     heading: "Rebar detailing",

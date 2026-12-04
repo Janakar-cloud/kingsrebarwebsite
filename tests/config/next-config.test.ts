@@ -4,7 +4,16 @@ import { describe, it } from "node:test";
 const mutableEnv = process.env as Record<string, string | undefined>;
 mutableEnv.NODE_ENV = "production";
 
-const { default: config } = await import("../../next.config.ts");
+type HeaderRule = { source: string; headers: Array<{ key: string; value: string }> };
+type RedirectRule = { source: string; destination: string; permanent: boolean };
+type Config = {
+  poweredByHeader?: boolean;
+  headers?: () => Promise<HeaderRule[]>;
+  redirects?: () => Promise<RedirectRule[]>;
+};
+
+// next.config.js is the config Next actually loads.
+const { default: config } = (await import("../../next.config.js")) as unknown as { default: Config };
 
 const rules = (await config.headers?.()) ?? [];
 const headers = new Map((rules[0]?.headers ?? []).map(({ key, value }) => [key, value]));
