@@ -33,12 +33,15 @@ export function TeamSlider({ members }: TeamSliderProps) {
   const [cardsPerView, setCardsPerView] = useState(3);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const autoPlayRef = useRef<number | undefined>(undefined);
+  const indexRef = useRef(0);
+  const targetRef = useRef<number | null>(null);
+  const settleTimer = useRef<number | undefined>(undefined);
+  indexRef.current = currentIndex;
   const scrollAnimationRef = useRef<{ frameId: number; isScrolling: boolean }>({
     frameId: 0,
     isScrolling: false,
   });
   const [hoveredArrow, setHoveredArrow] = useState<"prev" | "next" | null>(null);
-  const [initialized, setInitialized] = useState(false);
 
   // Calculate responsive card width and cards per view
   useEffect(() => {
@@ -65,14 +68,11 @@ export function TeamSlider({ members }: TeamSliderProps) {
 
   // Initialize scroll position for infinite loop
   useEffect(() => {
-    if (!trackRef.current || initialized) return;
-
     const track = trackRef.current;
-    // Start at the first "real" card (index 2, after prepended clones)
-    const initialScroll = 2 * (cardWidth + CARD_GAP);
-    track.scrollLeft = initialScroll;
-    setInitialized(true);
-  }, [trackRef, cardWidth, initialized]);
+    const card = track?.children[indexRef.current + 2] as HTMLElement | undefined;
+    if (!track || !card) return;
+    track.scrollLeft = card.offsetLeft;
+  }, [cardWidth]);
 
   // Auto-scroll on arrow hover - using refs for stable tracking
   useEffect(() => {
@@ -122,6 +122,7 @@ export function TeamSlider({ members }: TeamSliderProps) {
     const handleScroll = () => {
       clearTimeout(scrollTimeout);
       scrollTimeout = window.setTimeout(() => {
+        if (targetRef.current !== null) return;
         if (!isDragging) {
           // Infinite loop logic
           const cardWithGap = cardWidth + CARD_GAP;
@@ -140,11 +141,18 @@ export function TeamSlider({ members }: TeamSliderProps) {
           }
           // Otherwise update current index based on scroll position
           else {
-            const nearestIndex = Math.round((scrollLeft - 2 * cardWithGap) / cardWithGap);
-            const clampedIndex = Math.max(0, Math.min(members.length - 1, nearestIndex));
-            if (clampedIndex !== currentIndex) {
-              setCurrentIndex(clampedIndex);
-            }
+            const cards = Array.from(track.children) as HTMLElement[];
+            let nearest = 0;
+            let best = Number.POSITIVE_INFINITY;
+            cards.forEach((child, index) => {
+              const distance = Math.abs(child.offsetLeft - scrollLeft);
+              if (distance < best) {
+                best = distance;
+                nearest = index;
+              }
+            });
+            const clampedIndex = Math.max(0, Math.min(members.length - 1, nearest - 2));
+            if (clampedIndex !== currentIndex) setCurrentIndex(clampedIndex);
           }
         }
       }, 150);
@@ -168,13 +176,21 @@ export function TeamSlider({ members }: TeamSliderProps) {
 
   // Smooth scroll to index
   const scrollToIndex = useCallback((index: number) => {
-    if (!trackRef.current) return;
     const track = trackRef.current;
-    const cardWithGap = cardWidth + CARD_GAP;
-    const scrollAmount = (index + 2) * cardWithGap; // +2 for prepended clones
-    track.scrollTo({ left: scrollAmount, behavior: "smooth" });
+    const card = track?.children[index + 2] as HTMLElement | undefined;
+    if (!track || !card) return;
+    const left = card.offsetLeft;
+    targetRef.current = left;
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(() => {
+      const current = trackRef.current;
+      if (!current || targetRef.current === null) return;
+      if (Math.abs(current.scrollLeft - targetRef.current) > 2) current.scrollLeft = targetRef.current;
+      targetRef.current = null;
+    }, 700);
+    track.scrollTo({ left, behavior: "smooth" });
     setCurrentIndex(index);
-  }, [cardWidth]);
+  }, []);
 
   // Next/Previous
   const goNext = useCallback(() => {
@@ -198,6 +214,7 @@ export function TeamSlider({ members }: TeamSliderProps) {
   // Mouse drag handling
   const handleMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
+    if ((e.target as HTMLElement).closest("button")) return;
     setIsDragging(true);
     const track = trackRef.current;
     if (track) {
@@ -226,6 +243,7 @@ export function TeamSlider({ members }: TeamSliderProps) {
 
   // Touch handling
   const handleTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
     const track = trackRef.current;
     if (track) {
       setTouchStart(e.touches[0].clientX);

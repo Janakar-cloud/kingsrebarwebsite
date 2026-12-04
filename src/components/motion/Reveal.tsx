@@ -15,7 +15,8 @@ type Props = {
 /**
  * Marks content for a one-time scroll reveal handled by <RevealObserver>.
  * Renders fully visible markup; without JavaScript, or with reduced motion,
- * nothing is hidden.
+ * nothing is hidden. The observer writes data-reveal-state before streamed
+ * page segments finish hydrating, so the warning for that attribute is suppressed.
  */
 export function Reveal({ as: Tag = "div", variant = "up", index, className, id, style, children }: Props) {
   const merged = {
@@ -23,7 +24,7 @@ export function Reveal({ as: Tag = "div", variant = "up", index, className, id, 
     ...style,
   } as CSSProperties | undefined;
   return (
-    <Tag data-reveal={variant} className={className} id={id} style={merged}>
+    <Tag data-reveal={variant} className={className} id={id} style={merged} suppressHydrationWarning>
       {children}
     </Tag>
   );

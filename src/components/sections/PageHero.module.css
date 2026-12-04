@@ -39,7 +39,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.6) 10%, rgb(11 15 18 / 0.14) 34%, transparent 60%),
+    linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.94) 32%, rgb(11 15 18 / 0.62) 52%, transparent 76%),
     linear-gradient(180deg, rgb(11 15 18 / 0.22) 0%, transparent 30%, rgb(11 15 18 / 0.22) 100%);
 }
 

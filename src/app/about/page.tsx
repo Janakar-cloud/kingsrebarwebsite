@@ -91,7 +91,7 @@ export default function AboutPage() {
             {people.heading}
           </h2>
         </div>
-        <div className={styles.sliderWrapper} role="region" aria-label="Team members slider">
+        <div className={styles.sliderWrapper}>
           <TeamSlider members={people.members} />
         </div>
       </Section>
