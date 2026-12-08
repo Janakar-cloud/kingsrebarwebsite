@@ -86,7 +86,7 @@
     --section-y: clamp(2.25rem, 1.35rem + 2.6vw, 4rem);
     --page-gutter: clamp(1.25rem, 4vw, 3rem);
     --page-max: 80rem;
-    --header-height: 4.5rem;
+    --header-height: 6rem;
     --tap-target: 2.75rem;
 
     /* Shape and depth */

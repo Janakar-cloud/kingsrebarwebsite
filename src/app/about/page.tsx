@@ -11,13 +11,14 @@ import { Section } from "@/components/ui/Section";
 import { about } from "@/content/pages/about";
 import { routes } from "@/content/routes";
 import { pageMetadata } from "@/lib/seo";
+import { ModelScreen } from "./ModelScreen";
 import { TeamSlider } from "./TeamSlider";
 import styles from "./about.module.css";
 
 export const metadata = pageMetadata(about.meta, routes.about, { absoluteTitle: true });
 
 export default function AboutPage() {
-  const { history, founder, memberships, people, locations, cta } = about;
+  const { history, founder, model, achievement, commitment, memberships, people, locations, cta } = about;
 
   return (
     <>
@@ -59,7 +60,35 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section labelledBy="memberships-heading" tone="sunken" compact>
+      <div className={styles.modelBand}>
+        <ModelScreen poster={model.src} video={model.video} />
+        <span className={styles.modelScrim} aria-hidden="true" />
+
+        <Section labelledBy="achievement-heading" tone="dark">
+          <p className="eyebrow">Achievement</p>
+          <h2 id="achievement-heading" className={styles.draw}>
+            {achievement.heading}
+          </h2>
+          <Reveal>
+            <Paragraphs value={achievement.paragraphs} />
+          </Reveal>
+        </Section>
+
+        <Section labelledBy="commitment-heading" tone="dark">
+          <p className="eyebrow">Commitment</p>
+          <h2 id="commitment-heading" className={styles.draw}>
+            {commitment.heading}
+          </h2>
+          <ul className="points">
+            {commitment.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <p>{commitment.closing}</p>
+        </Section>
+      </div>
+
+      <Section labelledBy="memberships-heading" compact>
         <p className="eyebrow">Memberships</p>
         <h2 id="memberships-heading" className={styles.draw}>
           {memberships.heading}

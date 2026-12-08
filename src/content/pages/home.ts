@@ -1,6 +1,6 @@
 import { branches, locationsMap, markets } from "../locations";
 import { routes } from "../routes";
-import { pending, type Approved, type ImageAsset, type ListItem, type PageMeta } from "../types";
+import type { ImageAsset, PageMeta } from "../types";
 
 export const home = {
   meta: {
@@ -15,9 +15,13 @@ export const home = {
     intro: "Kings Rebar prepares reinforcement shop drawings and quantity take-offs based on project drawings and requirements.",
     summary:
       "Kings Rebar prepares reinforcement shop drawings and quantity take-offs based on project drawings and requirements.",
-    image: pending(
-      "Optional approved hero photograph, 1600×1000. Until one is supplied, the original rebar graphic is the published hero.",
-    ) as Approved<ImageAsset>,
+    image: {
+      src: "/images/home-hero-steel.jpg",
+      alt: "",
+      width: 1280,
+      height: 720,
+      objectPosition: "center 72%",
+    } satisfies ImageAsset,
     primaryCta: { label: "Discuss a project", href: routes.contact },
     secondaryCta: { label: "Explore our services", href: routes.services },
   },
@@ -29,13 +33,28 @@ export const home = {
       {
         title: "Rebar detailing",
         description:
-          "We prepare reinforcement shop drawings to communicate rebar placement and project information clearly. Deliverables are developed around the drawings and requirements supplied for the project.",
+          "We prepare shop drawings, placement drawings, and bar bending schedules so reinforcement requirements are clear and buildable.",
+        image: {
+          src: "/images/service-drawing.jpg",
+          alt: "Illustrative architectural floor plan drawn in blue linework",
+          width: 1280,
+          height: 720,
+          objectPosition: "center",
+        } satisfies ImageAsset,
       },
       {
         title: "Rebar estimation",
-        description: "We prepare quantity take-offs to help project teams understand material requirements and plan their work.",
+        description:
+          "We prepare quantity take-offs, material estimates, and reports that support bidding, cost control, and project planning.",
+        image: {
+          src: "/images/service-building.jpg",
+          alt: "Illustrative steel building frame with rolled drawings in front",
+          width: 1280,
+          height: 720,
+          objectPosition: "center 40%",
+        } satisfies ImageAsset,
       },
-    ] satisfies ListItem[],
+    ],
     cta: { label: "View services", href: routes.services },
   },
   process: {

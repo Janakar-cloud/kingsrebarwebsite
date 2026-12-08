@@ -45,6 +45,7 @@ export default function ContactPage() {
               <h2 id="enquiry-heading" className={styles.heading}>
                 {contact.formHeading}
               </h2>
+              <p>{contact.formIntro}</p>
               {formAvailable ? (
                 <Suspense fallback={<p>Loading the enquiry form…</p>}>
                   <EnquiryFormLoader

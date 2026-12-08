@@ -1,6 +1,8 @@
-import { RebarLayer } from "@/components/graphics/RebarField";
+import Image from "next/image";
+
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { home } from "@/content/pages/home";
 import { enquiryCta } from "@/content/pages/shared";
 import styles from "./EnquiryCta.module.css";
 
@@ -20,7 +22,18 @@ export function EnquiryCta({
 }: Props) {
   return (
     <section className={styles.cta} data-tone="dark" aria-labelledby="enquiry-cta-heading">
-      <RebarLayer layer="mid" className={styles.graphic} />
+      <div className={styles.graphic} aria-hidden="true">
+        <div className={styles.depth}>
+          <Image
+            src={home.hero.image.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className={styles.photo}
+            style={home.hero.image.objectPosition ? { objectPosition: home.hero.image.objectPosition } : undefined}
+          />
+        </div>
+      </div>
       <div className={`container ${styles.inner}`}>
         <Reveal variant="fade" className={styles.panel}>
           <p className="eyebrow">{enquiryCta.eyebrow}</p>

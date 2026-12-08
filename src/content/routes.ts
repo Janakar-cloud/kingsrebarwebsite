@@ -22,7 +22,7 @@ export const navigation: readonly NavItem[] = [
   { href: routes.home, label: "Home", description: "Rebar detailing and estimation for construction projects." },
   { href: routes.about, label: "About", description: "Company background, team, and office locations." },
   { href: routes.services, label: "Services", description: "Rebar detailing and estimation." },
-  { href: routes.applications, label: "Industries", description: "Project markets currently listed by Kings Rebar." },
+  { href: routes.applications, label: "Industries", description: "Residential, commercial, industrial, and infrastructure projects." },
   { href: routes.careers, label: "Careers", description: "Ask about opportunities at Kings Rebar." },
   { href: routes.contact, label: "Contact", description: "Send a project or career enquiry." },
 ];

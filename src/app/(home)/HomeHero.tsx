@@ -24,7 +24,17 @@ export function HomeHero() {
       <div className={styles.layers} aria-hidden="true">
         {isApproved(hero.image) ? (
           <div className={styles.layer} data-enter="settle">
-            <Image src={hero.image.src} alt="" fill priority sizes="100vw" className={styles.photo} />
+            <div className={`${styles.depth} ${styles.photoDepth}`}>
+              <Image
+                src={hero.image.src}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className={styles.photo}
+                style={hero.image.objectPosition ? { objectPosition: hero.image.objectPosition } : undefined}
+              />
+            </div>
           </div>
         ) : (
           <>

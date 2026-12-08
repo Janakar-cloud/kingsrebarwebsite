@@ -8,8 +8,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-7) var(--space-6);
+  overflow: hidden;
   border: 1px solid var(--color-line);
   border-top: 2px solid var(--color-fg);
   border-radius: var(--radius-lg);
@@ -26,6 +25,22 @@
   transform: translate3d(0, -4px, 0);
   box-shadow: var(--shadow-lg);
   border-top-color: var(--color-accent);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6);
 }
 
 .index {

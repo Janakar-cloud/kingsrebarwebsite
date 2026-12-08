@@ -28,6 +28,11 @@
   inset: -6% -4% -18%;
 }
 
+.photoDepth {
+  inset: -24% -8%;
+  --parallax: 18%;
+}
+
 .svg,
 .photo {
   width: 100%;
@@ -43,9 +48,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(90% 70% at 70% 35%, transparent 0%, rgb(11 15 18 / 0.35) 60%, rgb(11 15 18 / 0.85) 100%),
-    linear-gradient(180deg, rgb(11 15 18 / 0.2) 0%, transparent 35%, rgb(11 15 18 / 0.92) 100%),
-    linear-gradient(90deg, rgb(11 15 18 / 0.75) 0%, transparent 60%);
+    linear-gradient(90deg, rgb(11 15 18 / 0.88) 0%, rgb(11 15 18 / 0.55) 34%, rgb(11 15 18 / 0.12) 68%),
+    linear-gradient(180deg, rgb(11 15 18 / 0.45) 0%, transparent 22%, rgb(11 15 18 / 0.28) 100%);
 }
 
 .seal {
@@ -105,7 +109,7 @@
 
 .title {
   margin: 0 0 var(--space-4);
-  font-size: var(--text-display);
+  font-size: clamp(2.03125rem, 0.5625rem + 6.5625vw, 7.1875rem);
   font-weight: 800;
   font-stretch: 125%;
   line-height: 0.86;

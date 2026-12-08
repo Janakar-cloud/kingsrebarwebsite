@@ -1,17 +1,19 @@
+import { branches } from "../locations";
 import { routes } from "../routes";
+import { site } from "../site";
 import type { ImageAsset, PageMeta } from "../types";
 
 export const careers = {
   meta: {
     title: "Careers at Kings Rebar | Rebar Detailing Opportunities",
     description:
-      "Learn about early-career development and work at Kings Rebar. Contact the company to ask about current opportunities.",
+      "Open roles at Kings Rebar for rebar detailers, estimators, and trainees. Apply by email to info@kingsrebar.com.",
   } satisfies PageMeta,
   title: "Build your career at Kings Rebar",
   intro:
-    "Kings Rebar helps early-career professionals develop technical skills and gain practical experience in rebar detailing.",
+    "At Kings Rebar Private Limited, we believe that our people are our greatest strength. We are always looking for skilled, motivated, and passionate professionals to join our growing team.",
   summary:
-    "Kings Rebar helps early-career professionals develop technical skills and gain practical experience in rebar detailing.",
+    "Kings Rebar hires detailers, estimators, and trainees, and offers a supportive workplace with exposure to US and UK projects.",
   heroImage: {
     src: "/images/kr-careers.jpg",
     alt: "A person annotating a reinforcement drawing beside a tablet showing a structural model",
@@ -19,13 +21,18 @@ export const careers = {
     height: 768,
     objectPosition: "48% 58%",
   } satisfies ImageAsset,
-  learn: {
-    heading: "Learn through practical experience",
+  why: {
+    heading: "Why work with us",
     paragraphs: [
-      "Build your technical knowledge through training, guidance and practical project experience. Early-career professionals can develop their understanding of rebar detailing and estimation by engaging with project information, drawings, specifications and requirements.",
-      "Learning grows through practice: applying technical knowledge, asking questions and becoming familiar with the work involved in supporting a project. The experience will vary by role and project, with guidance available as you develop.",
+      "We offer a supportive work environment, opportunities to learn, and exposure to international projects in the US and UK construction industry.",
     ],
-    closing: "Build your knowledge. Learn through the work. Keep growing.",
+    points: [
+      "Work on international projects (US and UK clients)",
+      "Professional and friendly work environment",
+      "Opportunity to enhance technical skills",
+      "Long-term career growth",
+      "Supportive management and team culture",
+    ],
     backdrop: {
       src: "/images/careers-development.jpg",
       alt: "",
@@ -34,11 +41,32 @@ export const careers = {
       objectPosition: "50% 50%",
     } satisfies ImageAsset,
   },
-  team: {
-    heading: "Grow with experienced colleagues",
-    paragraphs: [
-      "Good work depends on people sharing knowledge and working together. At Kings Rebar, collaboration and ongoing guidance are part of how the team develops its people.",
-      "Working alongside experienced colleagues can help you understand project requirements, learn from different perspectives and contribute to shared work. Bring your questions, build your skills and grow through the experience of working as part of a team.",
+  openings: {
+    heading: "Current openings",
+    intro: "We are currently hiring for the following positions:",
+    roles: [
+      {
+        title: "Rebar Detailer",
+        requirements: [
+          "Experience in rebar detailing",
+          "Knowledge of AutoCAD / RebarCAD",
+          "Understanding of structural drawings",
+          "Attention to detail and accuracy",
+        ],
+      },
+      {
+        title: "Rebar Estimator",
+        requirements: [
+          "Experience in rebar estimation and quantity take-offs",
+          "Knowledge of construction drawings",
+          "Ability to prepare accurate estimation reports",
+          "Familiarity with international standards is a plus",
+        ],
+      },
+      {
+        title: "Junior Detailer / Trainee",
+        requirements: ["Basic knowledge of AutoCAD", "Willingness to learn rebar detailing", "Freshers are welcome"],
+      },
     ],
     backdrop: {
       src: "/images/careers-team.jpg",
@@ -48,16 +76,21 @@ export const careers = {
       objectPosition: "50% 50%",
     } satisfies ImageAsset,
   },
-  openings: {
-    heading: "Ask about opportunities",
-    paragraphs: [
-      "For information about current roles, contact Kings Rebar directly. Open positions will be shown here only after the company has supplied and approved the role details.",
-    ],
-    cta: { label: "Ask about careers", href: `${routes.contact}?topic=Careers` },
+  locations: {
+    heading: "Locations",
+    intro: "Our branch offices are located across Tamil Nadu:",
+    offices: branches.map((branch) => branch.title),
+  },
+  apply: {
+    heading: "How to apply",
+    body: "Interested candidates can send their resume to info@kingsrebar.com, or contact us through the contact page.",
+    email: site.contact.email,
+    equalOpportunity:
+      "Kings Rebar Private Limited is an equal opportunity employer. We value diversity and are committed to creating an inclusive workplace for all employees.",
   },
   cta: {
     heading: "Ask about opportunities",
-    body: "For information about current roles, contact Kings Rebar directly.",
+    body: "Send your resume to info@kingsrebar.com, or tell us about your interest through the contact page.",
     label: "Ask about careers",
     href: `${routes.contact}?topic=Careers`,
   },

@@ -78,4 +78,29 @@
     max-width: none;
     padding-block: var(--space-2);
   }
+
+  .points {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--measure);
+  }
+
+  .points li {
+    position: relative;
+    padding-left: var(--space-5);
+    color: var(--color-fg-muted);
+  }
+
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.55rem;
+    height: 2px;
+    background: var(--color-accent);
+  }
 }

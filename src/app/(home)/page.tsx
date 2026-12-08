@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { ItemList } from "@/components/content/ItemList";
 import { Paragraphs, shouldRender } from "@/components/content/Pending";
+import { Reveal } from "@/components/motion/Reveal";
 import { EditorialSection } from "@/components/sections/EditorialSection";
 import { EnquiryCta } from "@/components/sections/EnquiryCta";
 import { ProcessFlow } from "@/components/sections/ProcessFlow";
@@ -33,7 +33,29 @@ export default function HomePage() {
           <SectionHeading id="services-heading" eyebrow="Services" title={services.heading} wide>
             <p className="lead">{services.intro}</p>
           </SectionHeading>
-          <ItemList items={services.items} numbered motion="group" />
+          <ul className={styles.offers}>
+            {services.items.map((item, index) => (
+              <Reveal as="li" key={item.title} index={index} className={styles.offer}>
+                <div className={styles.photo}>
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(min-width: 56rem) 46vw, 92vw"
+                    className={styles.photoImg}
+                    style={item.image.objectPosition ? { objectPosition: item.image.objectPosition } : undefined}
+                  />
+                </div>
+                <div className={styles.copy}>
+                  <span className={styles.index} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className={styles.offerTitle}>{item.title}</h3>
+                  <p className={styles.offerText}>{item.description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
           <ButtonLink href={services.cta.href} arrow>
             {services.cta.label}
           </ButtonLink>

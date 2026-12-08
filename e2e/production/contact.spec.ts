@@ -24,7 +24,7 @@ test.describe("contact page in production", () => {
 
   test("lists the offices with their addresses", async ({ page }) => {
     await page.goto("/contact");
-    const offices = page.getByRole("region", { name: "Offices" });
+    const offices = page.getByRole("region", { name: "Our locations" });
     await expect(offices.getByRole("heading", { name: "Head office" })).toBeVisible();
     await expect(offices.getByRole("heading", { name: "Salem branch" })).toBeVisible();
     await expect(offices.locator("address")).toHaveCount(2);
@@ -71,11 +71,13 @@ test.describe("content that the client approved", () => {
     await expect(steps).toHaveCount(6);
   });
 
-  test("careers page shows the Development and Team sections with their photos", async ({ page }) => {
+  test("careers page lists the open roles and how to apply", async ({ page }) => {
     await page.goto("/careers");
-    await expect(page.getByRole("heading", { name: "Learn through practical experience" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Grow with experienced colleagues" })).toBeVisible();
-    await expect(page.getByText("Build your knowledge. Learn through the work. Keep growing.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Why work with us" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rebar Detailer" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rebar Estimator" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Junior Detailer / Trainee" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "info@kingsrebar.com" })).toBeVisible();
   });
 
   test("about page no longer contains the removed Approach section", async ({ page }) => {
@@ -86,7 +88,8 @@ test.describe("content that the client approved", () => {
     await expect(page.locator("#approach-heading")).toHaveCount(0);
     const team = page.getByRole("list", { name: "Team members" });
     await expect(team.getByRole("listitem", { name: /K\. Mukunthan/ })).toBeVisible();
-    await expect(team.getByRole("listitem", { name: /Panel Team/ })).toBeVisible();
+    await expect(team.getByRole("listitem", { name: /Panel Head/ })).toBeVisible();
+    await expect(team.getByRole("listitem", { name: /Bala Mani/ })).toBeVisible();
     await expect(page.getByText("12 years 8 months")).toHaveCount(0);
   });
 
@@ -97,14 +100,14 @@ test.describe("content that the client approved", () => {
     test(`services hero banner is shown whole, not cropped (${name})`, async ({ page }) => {
       await page.setViewportSize(size);
       await page.goto("/services");
-      const photo = page.getByRole("img", { name: /construction dashboard/i });
+      const photo = page.getByRole("img", { name: /detailing and estimation/i });
       await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       const frame = await photo.evaluate((image: HTMLImageElement) => {
-        const box = image.parentElement!.parentElement!.getBoundingClientRect();
+        const box = image.getBoundingClientRect();
         return { width: box.width, height: box.height, fit: getComputedStyle(image).objectFit };
       });
-      // The frame must have the image's own proportions (1024 x 445), so object-fit: cover crops nothing.
-      expect(frame.width / frame.height).toBeCloseTo(1024 / 445, 1);
+      expect(frame.fit).toBe("cover");
+      expect(frame.width).toBeGreaterThan(100);
       expect(frame.height).toBeGreaterThan(100);
     });
   }

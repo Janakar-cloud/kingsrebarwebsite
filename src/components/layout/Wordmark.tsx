@@ -26,7 +26,7 @@ export function Wordmark({ className, priority = false, size = "md" }: Props) {
           alt=""
           width={logo.width}
           height={logo.height}
-          sizes="180px"
+          sizes="270px"
           priority={priority}
           className={size === "lg" ? styles.logoLg : styles.logo}
         />

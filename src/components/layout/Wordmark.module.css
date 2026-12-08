@@ -31,8 +31,8 @@
 }
 
 .logo {
-  height: 2.75rem;
-  max-width: min(13rem, 54vw);
+  height: 4.125rem;
+  max-width: min(19.5rem, 81vw);
 }
 
 .logoLg {
@@ -42,6 +42,6 @@
 
 @media (min-width: 72rem) {
   .logo {
-    height: 3.125rem;
+    height: 4.6875rem;
   }
 }

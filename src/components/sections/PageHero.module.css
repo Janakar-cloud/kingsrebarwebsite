@@ -52,6 +52,13 @@
   max-width: 44rem;
 }
 
+/* Dark artwork can carry the title, so the scrim stops sooner and the graphic stays visible. */
+.bleedGraphic .bleedScrim {
+  background:
+    linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.9) 18%, rgb(11 15 18 / 0.28) 40%, transparent 56%),
+    linear-gradient(180deg, rgb(11 15 18 / 0.12) 0%, transparent 24%, rgb(11 15 18 / 0.18) 100%);
+}
+
 .bleedTitle {
   max-width: 11ch;
   font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5rem);
@@ -68,7 +75,8 @@
     width: 100%;
   }
 
-  .bleedScrim {
+  .bleedScrim,
+  .bleedGraphic .bleedScrim {
     background:
       linear-gradient(180deg, rgb(11 15 18 / 0.72) 0%, rgb(11 15 18 / 0.86) 55%, var(--steel-950) 100%),
       linear-gradient(90deg, var(--steel-950) 0%, rgb(11 15 18 / 0.5) 100%);

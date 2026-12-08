@@ -25,6 +25,8 @@ type Props = {
   badge?: string;
   /** Photograph fills the band edge to edge behind the copy. Used on the About opening. */
   fullBleed?: boolean;
+  /** Lets more of a dark graphic show on the right of a full-bleed hero. */
+  graphic?: boolean;
 };
 
 const enter = (index: number) => ({ "--enter-index": index }) as CSSProperties;
@@ -41,6 +43,7 @@ export function PageHero({
   storytelling = false,
   badge,
   fullBleed = false,
+  graphic = false,
 }: Props) {
   const position = navigation.findIndex((item) => item.href === route) + 1;
   const photo = !media && isApproved(image) ? image : null;
@@ -63,7 +66,11 @@ export function PageHero({
 
   if (fullBleed && photo) {
     return (
-      <section className={`${styles.hero} ${styles.bleedHero} grain`} data-tone="dark" aria-labelledby="page-title">
+      <section
+        className={`${styles.hero} ${styles.bleedHero} ${graphic ? styles.bleedGraphic : ""} grain`}
+        data-tone="dark"
+        aria-labelledby="page-title"
+      >
         <div className={styles.bleedMedia}>
           <Image
             src={photo.src}

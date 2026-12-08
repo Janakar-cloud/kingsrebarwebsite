@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { ItemList } from "@/components/content/ItemList";
 import { Paragraphs } from "@/components/content/Pending";
 import { routeMotifs } from "@/components/graphics/Motif";
@@ -26,30 +28,61 @@ export default function ServicesPage() {
         motif={routeMotifs[routes.services]}
         image={services.heroImage}
         fullBleed
+        graphic
       />
+
+      <Section labelledBy="overview-heading">
+        <p className="eyebrow">Company</p>
+        <h2 id="overview-heading">{services.overview.heading}</h2>
+        <Reveal variant="up">
+          <Paragraphs value={services.overview.paragraphs} />
+        </Reveal>
+      </Section>
 
       <Section labelledBy="detailing-heading">
         <ul className={styles.grid}>
           {offers.map((offer, index) => (
             <Reveal as="li" key={offer.heading} index={index} className={styles.card}>
-              <span className={styles.index} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h2 id={index === 0 ? "detailing-heading" : undefined} className={styles.name}>
-                {offer.heading}
-              </h2>
-              {offer.paragraphs.map((paragraph) => (
-                <p key={paragraph} className={styles.summary}>
-                  {paragraph}
-                </p>
-              ))}
+              <div className={styles.photo}>
+                <Image
+                  src={offer.image.src}
+                  alt={offer.image.alt}
+                  fill
+                  sizes="(min-width: 56rem) 46vw, 92vw"
+                  className={styles.photoImg}
+                  style={offer.image.objectPosition ? { objectPosition: offer.image.objectPosition } : undefined}
+                />
+              </div>
+              <div className={styles.body}>
+                <span className={styles.index} aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h2 id={index === 0 ? "detailing-heading" : undefined} className={styles.name}>
+                  {offer.heading}
+                </h2>
+                {offer.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className={styles.summary}>
+                    {paragraph}
+                  </p>
+                ))}
+                <ul className="points">
+                  {offer.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <p className={styles.summary}>{offer.closing}</p>
+              </div>
             </Reveal>
           ))}
         </ul>
       </Section>
 
-      <EditorialSection id="coordination-heading" eyebrow="Coordination" heading={services.coordination.heading} tone="sunken">
-        <Paragraphs value={services.coordination.paragraphs} />
+      <EditorialSection id="reasons-heading" eyebrow="Why Kings Rebar" heading={services.reasons.heading} tone="sunken">
+        <ul className="points">
+          {services.reasons.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
       </EditorialSection>
 
       <EditorialSection id="software-heading" eyebrow="Tools" heading={services.software.heading}>
