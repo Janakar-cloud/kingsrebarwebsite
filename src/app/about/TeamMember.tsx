@@ -15,7 +15,7 @@ export function TeamMember({
   index: number;
   decorative?: boolean;
 }) {
-  const department = "group" in member && member.group ? member.group : member.role;
+  const department = member.role;
 
   return (
     <li

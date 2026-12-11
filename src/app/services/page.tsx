@@ -71,7 +71,11 @@ export default function ServicesPage() {
                 fill
                 sizes="(min-width: 64rem) 46vw, 92vw"
                 className={styles.panelPhoto}
-                style={panel.image.objectPosition ? { objectPosition: panel.image.objectPosition } : undefined}
+                style={
+                  "objectPosition" in panel.image && panel.image.objectPosition
+                    ? { objectPosition: panel.image.objectPosition }
+                    : undefined
+                }
               />
               <div className={styles.panelScrim} aria-hidden="true" />
               <div className={styles.panelCopy}>
