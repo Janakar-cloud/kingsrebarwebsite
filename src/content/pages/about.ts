@@ -6,13 +6,13 @@ export const about = {
   meta: {
     title: "About Kings Rebar | Rebar Detailing Company",
     description:
-      "Founded in 2015 by K. Vigneshwaran, Kings Rebar Private Limited provides rebar detailing and estimation from Aruppukottai, Tamil Nadu.",
+      "Founded in 2014 by K. Vigneshwaran, Kings Rebar Private Limited provides rebar detailing and estimation from Aruppukottai, Tamil Nadu.",
   } satisfies PageMeta,
   title: "About Kings Rebar",
   intro:
-    "Kings Rebar Private Limited was founded in 2014 by K. Vigneshwaran. He has more than 20 + years of experience in the rebar industry, including time with a leading firm. The head office is in Aruppukottai, Tamil Nadu.",
+    "Kings Rebar Private Limited was founded in 2014 by K. Vigneshwaran. He has more than 20+ years of experience in the rebar industry, including time with a leading firm. The head office is in Aruppukottai, Tamil Nadu.",
   summary:
-    "Kings Rebar Private Limited was founded in 2014 by K. Vigneshwaran. He has more than 20 years of experience in the rebar industry. The head office is in Aruppukottai, Tamil Nadu.",
+    "Kings Rebar Private Limited was founded in 2014 by K. Vigneshwaran. He has more than 20+ years of experience in the rebar industry. The head office is in Aruppukottai, Tamil Nadu.",
   heroImage: {
     src: "/images/about-hero-yard.jpg",
     alt: "Assembled steel reinforcement cages in a rebar fabrication workshop",
@@ -38,9 +38,9 @@ export const about = {
     heading: "Building strong structures and strong careers",
     paragraphs: [
       "Kings Rebar prepares reinforcement for projects, and it also trains people for careers in that work.",
-      "100 + employees started their first job at Kings Rebar. More than 25 others started here before official records were kept. More than 150 + people began their careers with the company.",
+      "100+ employees started their first job at Kings Rebar. More than 25 others started here before official records were kept. More than 150+ people began their careers with the company.",
       "For each of them, the job was also a new start.",
-      "K. Vigneshwaran, the founder, has more than 20 + years in the industry. He hires new graduates and trains them on live project work.",
+      "K. Vigneshwaran, the founder, has more than 20+ years in the industry. He hires new graduates and trains them on live project work.",
       "That training has led to longer careers. Many people who started here still work at Kings Rebar.",
     ],
   },
@@ -95,7 +95,7 @@ export const about = {
     name: "Mrs. Bala Mani A",
     role: "Co-founder",
     paragraphs: [
-      "Mrs. Bala Mani has more than 20 + years of experience in rebar detailing and estimation. She is a founding member of Kings Rebar Private Limited, and she trained employees from the company's early years.",
+      "Mrs. Bala Mani has more than 20+ years of experience in rebar detailing and estimation. She is a founding member of Kings Rebar Private Limited, and she trained employees from the company's early years.",
       "Many of the people she trained are now team leaders and heads of departments.",
       "She checks the quality of the work, with attention to accuracy and consistency on each project.",
     ],
