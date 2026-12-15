@@ -48,7 +48,7 @@ async function waitForHydration(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("heading", { name: "Send an enquiry" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Send us a message" })).toBeVisible();
   await waitForHydration(page);
 });
 

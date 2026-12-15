@@ -17,16 +17,41 @@ export function RevealObserver() {
   useEffect(() => {
     if (window.matchMedia(reducedMotion).matches || !("IntersectionObserver" in window)) return;
 
+    const show = (element: Element) => {
+      element.setAttribute("data-reveal-state", "shown");
+      observer.unobserve(element);
+    };
+
+    // Any visible pixel counts. A 12% threshold left the wide footer wordmark
+    // and other edge blocks stuck at opacity 0, because they never filled
+    // enough of the viewport.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-reveal-state", "shown");
-          observer.unobserve(entry.target);
+          show(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { threshold: 0 },
     );
+
+    const overlaps = (element: HTMLElement) => {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.bottom > 0 &&
+        rect.right > 0 &&
+        rect.top < window.innerHeight &&
+        rect.left < window.innerWidth
+      );
+    };
+
+    const flush = () => {
+      for (const element of document.querySelectorAll<HTMLElement>('[data-reveal-state="pending"]')) {
+        if (overlaps(element)) show(element);
+      }
+    };
 
     const viewportBottom = window.innerHeight;
     const candidates = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-reveal-state="shown"])');
@@ -41,7 +66,15 @@ export function RevealObserver() {
       }
     }
 
-    return () => observer.disconnect();
+    flush();
+    window.addEventListener("scroll", flush, { passive: true });
+    window.addEventListener("resize", flush);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", flush);
+      window.removeEventListener("resize", flush);
+    };
   }, [pathname]);
 
   return null;

@@ -32,16 +32,18 @@ export function TeamSlider({ members }: TeamSliderProps) {
   const [cardWidth, setCardWidth] = useState(CARD_WIDTH);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [touchStart, setTouchStart] = useState<number | null>(null);
-  const autoPlayRef = useRef<number | undefined>(undefined);
   const indexRef = useRef(0);
   const targetRef = useRef<number | null>(null);
   const settleTimer = useRef<number | undefined>(undefined);
-  indexRef.current = currentIndex;
   const scrollAnimationRef = useRef<{ frameId: number; isScrolling: boolean }>({
     frameId: 0,
     isScrolling: false,
   });
   const [hoveredArrow, setHoveredArrow] = useState<"prev" | "next" | null>(null);
+
+  useEffect(() => {
+    indexRef.current = currentIndex;
+  }, [currentIndex]);
 
   // Calculate responsive card width and cards per view
   useEffect(() => {
@@ -269,71 +271,6 @@ export function TeamSlider({ members }: TeamSliderProps) {
     setDragStart(null);
   };
 
-  // Auto-play manager - single source of truth
-  const startAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) return;
-    autoPlayRef.current = window.setInterval(() => {
-      goNext();
-    }, 4000);
-  }, [goNext]);
-
-  const stopAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) {
-      clearInterval(autoPlayRef.current);
-      autoPlayRef.current = undefined;
-    }
-  }, []);
-
-  // Initialize auto-play
-  useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [startAutoPlay, stopAutoPlay]);
-
-  // Pause auto-play on track hover - only track, not arrows
-  useEffect(() => {
-    const container = containerRef.current;
-    const track = trackRef.current;
-    if (!container || !track) return;
-
-    let wasPlaying = false;
-
-    const handleTrackEnter = () => {
-      if (autoPlayRef.current) {
-        wasPlaying = true;
-        stopAutoPlay();
-      }
-    };
-
-    const handleTrackLeave = (e: MouseEvent) => {
-      const related = e.relatedTarget as Node | null;
-      // Resume only if leaving track to outside container (not to arrows)
-      if (related && !track.contains(related) && !container.contains(related) && wasPlaying) {
-        startAutoPlay();
-        wasPlaying = false;
-      }
-    };
-
-    const handleContainerLeave = (e: MouseEvent) => {
-      const related = e.relatedTarget as Node | null;
-      // Fallback: if somehow left container without track leave
-      if (related && !container.contains(related) && wasPlaying) {
-        startAutoPlay();
-        wasPlaying = false;
-      }
-    };
-
-    track.addEventListener("mouseenter", handleTrackEnter);
-    track.addEventListener("mouseleave", handleTrackLeave);
-    container.addEventListener("mouseleave", handleContainerLeave);
-
-    return () => {
-      track.removeEventListener("mouseenter", handleTrackEnter);
-      track.removeEventListener("mouseleave", handleTrackLeave);
-      container.removeEventListener("mouseleave", handleContainerLeave);
-    };
-  }, [stopAutoPlay, startAutoPlay]);
-
   return (
     <div
       className={styles.sliderContainer}
@@ -378,6 +315,8 @@ export function TeamSlider({ members }: TeamSliderProps) {
       <div
         className={styles.sliderTrack}
         ref={trackRef}
+        tabIndex={0}
+        aria-label="Team members"
         style={{
           gap: CARD_GAP,
         } as React.CSSProperties}
@@ -426,7 +365,7 @@ export function TeamSlider({ members }: TeamSliderProps) {
             className={`${styles.dot} ${index === currentIndex ? styles.active : ''}`}
             onClick={() => scrollToIndex(index)}
             aria-label={`Go to slide ${index + 1}`}
-            aria-current={index === currentIndex ? "true" : "false"}
+            aria-current={index === currentIndex ? "true" : undefined}
           />
         ))}
       </div>

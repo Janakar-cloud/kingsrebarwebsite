@@ -72,7 +72,16 @@ test.describe("every page", () => {
         await scrollThrough(page);
         await page.waitForLoadState("networkidle");
         const broken = await page.$$eval("img", (images) =>
-          images.filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
+          images
+            .filter((image) => {
+              const rect = image.getBoundingClientRect();
+              const inView =
+                rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
+              // Carousel clones stay lazy until scrolled into view. That is not a broken file.
+              if (!inView && image.loading === "lazy") return false;
+              return !image.complete || image.naturalWidth === 0;
+            })
+            .map((image) => image.currentSrc || image.src),
         );
         expect(broken).toEqual([]);
       });

@@ -58,7 +58,7 @@ export function validateField(
     case "phone":
       if (!value) return undefined;
       if (value.length > limits.phone || !phonePattern.test(value))
-        return "Enter a phone number using digits, spaces and an optional leading +.";
+        return "Enter a phone number using digits, spaces, and an optional leading +.";
       return undefined;
     case "topic":
       if (!value) return "Choose an enquiry type.";

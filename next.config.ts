@@ -1,3 +1,8 @@
+/**
+ * Next.js loads next.config.js when both files are present.
+ * Change live headers, redirects, and images in next.config.js.
+ * This file is kept so typecheck still sees the same settings.
+ */
 import type { NextConfig } from "next";
 
 import { site } from "./src/content/site";
@@ -34,7 +39,8 @@ function contentSecurityPolicy(): string {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "upgrade-insecure-requests",
+    // Local production tests are served over http. Upgrading those requests would break them.
+    ...(process.env.E2E_MODE ? [] : ["upgrade-insecure-requests"]),
   ];
   return directives.join("; ");
 }
@@ -49,4 +55,12 @@ const securityHeaders = [
   // The development server needs eval and websockets, so the policy applies to production builds only.
   ...(isProduction ? [{ key: "Content-Security-Policy", value: contentSecurityPolicy() }] : []),
 ];
+
+const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;
 

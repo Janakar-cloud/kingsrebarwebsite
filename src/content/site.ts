@@ -40,7 +40,7 @@ export const site = {
       width: 578,
       height: 342,
     } satisfies ImageAsset,
-    /** Crowned lion, used as a decorative seal on the home hero. */
+    /** Crowned lion. Shown on every page and links to the About story. */
     mark: {
       src: "/images/mark.png",
       alt: "",
@@ -72,7 +72,7 @@ export const site = {
   /** Only add profiles that the client has supplied and approved. */
   social: [
     {
-      label: "LinkedIn Profile",
+      label: "LinkedIn",
       url: "https://www.linkedin.com/company/kings-rebar-private-limited/posts/?feedView=all",
     },
   ] as { label: string; url: string }[],
@@ -93,7 +93,7 @@ export const site = {
      * lawyer-reviewed policy can replace it before public launch.
      */
     privacyNotice:
-      "Your enquiry is sent by email to info@kingsrebar.com so the Kings Rebar team can reply. We use the details you submit only to respond to this enquiry. To ask for your information to be deleted, email info@kingsrebar.com.",
+      "Your enquiry is sent by email to info@kingsrebar.com so the Kings Rebar team can reply. The details are used only to reply to this enquiry. To ask for them to be deleted, email info@kingsrebar.com.",
     successHeading: "Thank you, your enquiry has been received",
     successMessage: "The team will review your enquiry and follow up if it can assist.",
     failureMessage: "Something went wrong. Your details are still in the form, so you can try again.",

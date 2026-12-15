@@ -74,6 +74,33 @@
   grid-area: copy;
 }
 
+.cofounder {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.cofounder .portrait {
+  grid-area: auto;
+}
+
+.cofounderCopy h2 {
+  margin-bottom: 0;
+}
+
+@media (min-width: 56rem) {
+  .cofounder {
+    grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .cofounder .portrait {
+    grid-area: auto;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}
+
 .modelBand {
   position: relative;
   isolation: isolate;
@@ -614,6 +641,11 @@
   display: none; /* Chrome/Safari */
 }
 
+.sliderTrack:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 .sliderCard {
   position: relative;
   transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
@@ -650,7 +682,7 @@
 
 .imageWrapper {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 
@@ -670,7 +702,6 @@
 
 .sliderCard:hover .cardImage {
   transform: scale(1.08);
-  filter: grayscale(0) contrast(1.15);
 }
 
 .imageOverlay {
@@ -686,18 +717,9 @@
 }
 
 .cardContent {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: var(--space-5) var(--space-4) var(--space-4);
-  background: linear-gradient(180deg, transparent, rgb(11 15 18 / 0.95));
-  transform: translateY(0);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.sliderCard:hover .cardContent {
-  transform: translateY(-0.25rem);
+  position: static;
+  padding: var(--space-4);
+  background: var(--color-bg-raised);
 }
 
 .cardMeta {
@@ -712,7 +734,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--steel-100);
+  color: var(--color-fg);
 }
 
 .cardRole {
@@ -721,14 +743,13 @@
   font-weight: 500;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-accent);
-  opacity: 0.9;
+  color: var(--color-accent-text);
 }
 
 .navArrow {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 6.75rem;
+  transform: none;
   z-index: 20;
   width: 48px;
   height: 48px;
@@ -755,7 +776,7 @@
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--steel-950);
-  transform: translateY(-50%) scale(1.1);
+  transform: scale(1.1);
   opacity: 1;
   box-shadow: 0 0 1.5rem var(--color-accent);
 }
@@ -791,12 +812,25 @@
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 0;
   border-radius: 50%;
-  border: 2px solid var(--steel-500);
   background: transparent;
   cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--steel-500);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
   transition:
     background var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
@@ -804,17 +838,22 @@
     box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.dot:hover {
+.dot:hover::before {
   background: var(--steel-400);
   border-color: var(--steel-400);
-  transform: scale(1.25);
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
-.dot.active {
+.dot.active::before {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  transform: scale(1.3);
+  transform: translate(-50%, -50%) scale(1.3);
   box-shadow: 0 0 0.75rem var(--color-accent);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .sliderWrapper {

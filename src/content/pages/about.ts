@@ -10,9 +10,9 @@ export const about = {
   } satisfies PageMeta,
   title: "About Kings Rebar",
   intro:
-    "Kings Rebar Private Limited was founded in 2015 by K. Vigneshwaran, who brings over 20 years of experience in the rebar industry. With a strong professional background and a clear vision for excellence, he established the company after gaining valuable experience with one of the leading firms in the industry.",
+    "Kings Rebar Private Limited was founded in 2015 by K. Vigneshwaran. He has more than 20 years of experience in the rebar industry, including time with a leading firm. The head office is in Aruppukottai, Tamil Nadu.",
   summary:
-    "Kings Rebar Private Limited was founded in 2015 by K. Vigneshwaran, who brings over 20 years of experience in the rebar industry. The company is headquartered in Aruppukottai, Tamil Nadu.",
+    "Kings Rebar Private Limited was founded in 2015 by K. Vigneshwaran. He has more than 20 years of experience in the rebar industry. The head office is in Aruppukottai, Tamil Nadu.",
   heroImage: {
     src: "/images/about-hero-yard.jpg",
     alt: "Assembled steel reinforcement cages in a rebar fabrication workshop",
@@ -30,19 +30,18 @@ export const about = {
   history: {
     heading: "Our story",
     paragraphs: [
-      "What began as a small team of four detailers has grown into a dynamic organization with over 90 skilled professionals and five branches across Tamil Nadu. Our headquarters is located in Aruppukottai.",
-      "At Kings Rebar Private Limited, we specialize in rebar detailing and estimation services, delivering precise and efficient solutions to meet the evolving demands of the construction industry. Our experienced team is well-equipped to handle complex and challenging projects with accuracy, technical expertise, and a strong commitment to deadlines. We take pride in our steady growth and remain dedicated to delivering quality, reliability, and excellence in every project we undertake.",
+      "Kings Rebar Private Limited started with four detailers. The company now has more than 100 people and five branches in Tamil Nadu. The head office is in Aruppukottai.",
+      "The company prepares rebar detailing and estimation from the drawings, specifications, and requirements supplied for each project. The work covers complex projects, and it is delivered to the agreed schedule.",
     ],
   },
   achievement: {
-    heading: "Building strong structures — and strong careers",
+    heading: "Building strong structures and strong careers",
     paragraphs: [
-      "At Kings Rebar, we believe in building not only strong structures but also strong careers.",
-      "We are proud to share that 95 employees officially began their very first job with Kings Rebar. In addition, more than 25 employees started their early careers with us before official records were maintained. Altogether, 130+ freshers have started their professional journey with our organization.",
-      "For each of them, this was not just a job — it was a new beginning in life.",
-      "Our founder, K. Vigneshwaran, strongly believes in creating opportunities for fresh graduates and young talent. With over two decades of industry experience, he understands the importance of proper guidance and practical exposure at the start of a career. His vision is to provide a strong and supportive platform where individuals can learn, grow, and build a stable and successful future.",
-      "By placing trust in freshers and equipping them with the right training, technical knowledge, and continuous support, he has helped shape many successful career paths. Under his leadership, Kings Rebar has become more than just a workplace — it has become a foundation for new beginnings.",
-      "What makes us truly proud is the loyalty of our team. Many employees who started their careers with us continue to work at Kings Rebar today, contributing with dedication and commitment. Their long-term association reflects our positive work culture, strong leadership, and focus on sustainable growth.",
+      "Kings Rebar prepares reinforcement for projects, and it also trains people for careers in that work.",
+      "95 employees started their first job at Kings Rebar. More than 25 others started here before official records were kept. More than 130 people began their careers with the company.",
+      "For each of them, the job was also a new start.",
+      "K. Vigneshwaran, the founder, has more than 20 years in the industry. He hires new graduates and trains them on live project work.",
+      "That training has led to longer careers. Many people who started here still work at Kings Rebar.",
     ],
   },
   commitment: {
@@ -53,7 +52,7 @@ export const about = {
       "Building long-term employee relationships",
       "Creating a supportive and growth-oriented work environment",
     ],
-    closing: "At Kings Rebar, we don’t just offer jobs — we create careers and new beginnings.",
+    closing: "Kings Rebar offers jobs, and it trains people into longer careers.",
   },
   memberships: {
     heading: "Associations",
@@ -92,65 +91,71 @@ export const about = {
       height: 1448,
     } satisfies ImageAsset,
   },
+  cofounder: {
+    name: "Mrs. Bala Mani A",
+    role: "Co-founder",
+    paragraphs: [
+      "Mrs. Bala Mani has more than 20 years of experience in rebar detailing and estimation. She is a founding member of Kings Rebar Private Limited, and she trained employees from the company's early years.",
+      "Many of the people she trained are now team leaders and heads of departments.",
+      "She checks the quality of the work, with attention to accuracy and consistency on each project.",
+    ],
+    image: {
+      src: "/images/team/bala-mani.jpg",
+      alt: "Portrait of Mrs. Bala Mani A, co-founder of Kings Rebar",
+      width: 935,
+      height: 1024,
+      objectPosition: "50% 18%",
+    } satisfies ImageAsset,
+  },
   people: {
     heading: "The team",
     members: [
       {
-        name: "Bala Mani",
-        role: "Managing Director",
-        image: {
-          src: "/images/team/bala-mani.jpg",
-          alt: "Portrait of Bala Mani, managing director of Kings Rebar",
-          width: 935,
-          height: 1024,
-        } satisfies ImageAsset,
-      },
-      {
-        name: "K. Mukunthan",
-        role: "Estimation Head",
+        name: "Mukunthan K",
+        role: "GM and Estimation Head",
         image: {
           src: "/images/team/k-mukunthan.jpg",
-          alt: "Portrait of K. Mukunthan, estimation head at Kings Rebar",
+          alt: "Portrait of Mukunthan K, GM and estimation head at Kings Rebar",
           width: 682,
           height: 1024,
         } satisfies ImageAsset,
       },
       {
-        name: "M. Sarathkumar",
-        role: "Panel Head",
+        name: "Sarathkumar M",
+        role: "Tilt-Up Panels Head",
         image: {
           src: "/images/team/m-sarathkumar.jpg",
-          alt: "Portrait of M. Sarathkumar, panel head at Kings Rebar",
+          alt: "Portrait of Sarathkumar M, tilt-up panels head at Kings Rebar",
           width: 682,
           height: 1024,
         } satisfies ImageAsset,
       },
       {
         name: "Thangaraj K",
-        role: "CMU Head",
+        role: "Concrete Masonry Unit (CMU) Head",
         image: {
           src: "/images/team/thangaraj-k.jpg",
-          alt: "Portrait of Thangaraj K, CMU head at Kings Rebar",
+          alt: "Portrait of Thangaraj K, concrete masonry unit head at Kings Rebar",
           width: 769,
           height: 1024,
         } satisfies ImageAsset,
       },
       {
-        name: "Suriyakumar D.",
+        name: "Suriyakumar D",
         role: "Concrete Head",
         image: {
           src: "/images/team/suriyakumar-d.jpg",
-          alt: "Portrait of Suriyakumar D., concrete head at Kings Rebar",
+          alt: "Portrait of Suriyakumar D, concrete head at Kings Rebar",
           width: 796,
           height: 1024,
         } satisfies ImageAsset,
       },
       {
-        name: "M. Santhosh",
+        name: "Santhosh M",
         role: "Foundation Head",
         image: {
           src: "/images/team/m-santhosh.jpg",
-          alt: "Portrait of M. Santhosh, foundation head at Kings Rebar",
+          alt: "Portrait of Santhosh M, foundation head at Kings Rebar",
           width: 799,
           height: 1024,
         } satisfies ImageAsset,
@@ -165,9 +170,9 @@ export const about = {
     items: [...branches] satisfies ListItem[],
   },
   cta: {
-    heading: "Start a conversation",
-    body: "Contact Kings Rebar to discuss a project enquiry or ask about career opportunities.",
-    label: "Contact Kings Rebar",
+    heading: "Tell us about your project",
+    body: "Share the project drawings and requirements. Kings Rebar will review the enquiry and confirm whether it can help with detailing or estimation.",
+    label: "Make an enquiry",
     href: routes.contact,
   },
 } as const;

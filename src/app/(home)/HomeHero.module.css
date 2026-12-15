@@ -3,11 +3,15 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: min(calc(100svh - var(--header-height)), 62rem);
-  min-height: max(36rem, min(calc(100svh - var(--header-height)), 62rem));
+  min-height: min(calc(100svh - var(--header-height)), 56rem);
+  min-height: max(40rem, min(calc(100svh - var(--header-height)), 56rem));
   overflow: hidden;
-  padding-block: 1.5rem var(--space-6);
-  background: var(--steel-950);
+  padding-block: clamp(1.75rem, 4vw, 3rem) var(--space-7);
+  background:
+    linear-gradient(180deg, rgb(7 18 36 / 0.2), transparent 28%),
+    repeating-linear-gradient(90deg, rgb(40 110 180 / 0.08) 0 1px, transparent 1px 4.5rem),
+    repeating-linear-gradient(0deg, rgb(40 110 180 / 0.08) 0 1px, transparent 1px 4.5rem),
+    #071424;
   color: var(--color-fg);
 }
 
@@ -29,8 +33,7 @@
 }
 
 .photoDepth {
-  inset: -24% -8%;
-  --parallax: 18%;
+  inset: 0;
 }
 
 .svg,
@@ -48,48 +51,13 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(11 15 18 / 0.88) 0%, rgb(11 15 18 / 0.55) 34%, rgb(11 15 18 / 0.12) 68%),
-    linear-gradient(180deg, rgb(11 15 18 / 0.45) 0%, transparent 22%, rgb(11 15 18 / 0.28) 100%);
-}
-
-.seal {
-  position: absolute;
-  top: 1.5rem;
-  right: var(--page-gutter);
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 6.5rem;
-  height: 6.5rem;
-  padding: 1.1rem;
-  overflow: hidden;
-  border: 1px solid rgb(238 241 243 / 0.28);
-  border-radius: 50%;
-  background: rgb(11 15 18 / 0.78);
-  box-shadow:
-    0 0 0 1px rgb(224 103 47 / 0.22),
-    0 18px 40px rgb(11 15 18 / 0.4);
-  pointer-events: none;
-}
-
-.seal img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: brightness(1.12);
+    linear-gradient(90deg, rgb(7 20 36 / 0.72) 0%, rgb(7 20 36 / 0.28) 28%, transparent 48%),
+    linear-gradient(180deg, transparent 72%, rgb(7 20 36 / 0.55) 100%);
 }
 
 @media (min-width: 72rem) {
   .hero {
     padding-top: 2.25rem;
-  }
-
-  .seal {
-    top: 2.25rem;
-    width: 7.5rem;
-    height: 7.5rem;
-    padding: 1.25rem;
   }
 }
 
@@ -104,31 +72,30 @@
 }
 
 .heading {
-  max-width: calc(100% - 8rem);
+  max-width: 34rem;
 }
 
 .title {
   margin: 0 0 var(--space-4);
-  font-size: clamp(2.03125rem, 0.5625rem + 6.5625vw, 7.1875rem);
+  font-size: clamp(2.75rem, 1.1rem + 4.4vw, 5.15rem);
   font-weight: 800;
-  font-stretch: 125%;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+  font-stretch: 118%;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .tagline {
   display: grid;
-  gap: 0.15em;
-  max-width: 22rem;
-  margin: 0 0 var(--space-7);
+  gap: 0.12em;
+  max-width: 28rem;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1rem + 1.1vw, 1.65rem);
+  font-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.35rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--steel-100);
-  opacity: 0.92;
 }
 
 .tagline span {
@@ -167,24 +134,57 @@
 
 @media (min-width: 56rem) {
   .footer {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
     gap: var(--space-8);
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .shade {
+    background: linear-gradient(180deg, rgb(7 20 36 / 0.35) 0%, rgb(7 20 36 / 0.78) 46%, rgb(7 20 36 / 0.92) 100%);
+  }
+
+  .heading,
+  .tagline,
+  .lead {
+    max-width: 22rem;
   }
 }
 
 .lead {
-  max-width: 34rem;
+  max-width: 24rem;
 }
 
 .lead :global(.lead) {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
   color: var(--steel-100);
-  opacity: 0.88;
+}
+
+.note {
+  margin: var(--space-3) 0 0;
+  max-width: 24rem;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--steel-300);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.rule {
+  width: 1px;
+  height: 1.35rem;
+  background: rgb(238 241 243 / 0.35);
 }
 
 /*
@@ -209,6 +209,10 @@
 
     .near {
       --parallax: 20%;
+    }
+
+    .photoDepth {
+      animation: none;
     }
 
     @keyframes hero-parallax {

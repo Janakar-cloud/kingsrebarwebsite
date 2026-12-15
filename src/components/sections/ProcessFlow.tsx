@@ -250,7 +250,7 @@ export function ProcessFlow({ steps, loopNote }: Props) {
       </svg>
 
       <p id={loopNoteId} className="visually-hidden">
-        {loopNote}, work returns to review the scope.
+        {loopNote}. Work returns to review the scope.
       </p>
       <ol className={styles.steps} aria-describedby={loopNoteId}>
         {steps.map((step, index) => (

@@ -22,18 +22,27 @@ export const home = {
       height: 720,
       objectPosition: "center 72%",
     } satisfies ImageAsset,
+    /** Illustrative hero scene: blueprint, laptop, and building. Not a Kings Rebar deliverable. */
+    scene: {
+      src: "/images/home-hero-dashboard.jpg",
+      alt: "",
+      width: 1280,
+      height: 720,
+      objectPosition: "54% 64%",
+    } satisfies ImageAsset,
     primaryCta: { label: "Discuss a project", href: routes.contact },
     secondaryCta: { label: "Explore our services", href: routes.services },
+    caption: "Illustration. The laptop is not a Kings Rebar drawing or estimate.",
   },
   services: {
     heading: "What we do",
     intro:
-      "We support construction projects with rebar detailing and estimation, based on the drawings, specifications, and requirements provided for each project.",
+      "Kings Rebar supports construction projects with rebar detailing and estimation, based on the drawings, specifications, and requirements provided for each project.",
     items: [
       {
         title: "Rebar detailing",
         description:
-          "We prepare shop drawings, placement drawings, and bar bending schedules so reinforcement requirements are clear and buildable.",
+          "Shop drawings, placement drawings, and bar bending schedules set out the reinforcement so it is clear and buildable.",
         image: {
           src: "/images/service-drawing.jpg",
           alt: "Illustrative architectural floor plan drawn in blue linework",
@@ -45,7 +54,7 @@ export const home = {
       {
         title: "Rebar estimation",
         description:
-          "We prepare quantity take-offs, material estimates, and reports that support bidding, cost control, and project planning.",
+          "Quantity take-offs, material estimates, and reports support bidding, cost control, and project planning.",
         image: {
           src: "/images/service-building.jpg",
           alt: "Illustrative steel building frame with rolled drawings in front",
@@ -130,7 +139,7 @@ export const home = {
     heading: "Where we work",
     map: locationsMap,
     paragraphs: [
-      "Kings Rebar is based in Tamil Nadu, with offices in Aruppukottai, Salem, Karur, Cheyyar, and Coimbatore. These locations form the company’s presence across the state.",
+      "Kings Rebar is based in Tamil Nadu, with offices in Aruppukottai, Salem, Karur, Cheyyar, and Coimbatore. These offices are the company's presence in the state.",
       "Kings Rebar also works with clients in the United States and the United Kingdom. For each engagement, the team works from the project information and scope provided by the client, coordinating the requested rebar detailing and estimation work around those requirements.",
     ],
     offices: {
@@ -144,7 +153,7 @@ export const home = {
   },
   cta: {
     heading: "Tell us about your project",
-    body: "Share your project requirements with Kings Rebar. The team can review your enquiry and confirm whether its detailing or estimation services are a fit.",
+    body: "Share the project drawings and requirements. Kings Rebar will review the enquiry and confirm whether it can help with detailing or estimation.",
     label: "Make an enquiry",
     href: routes.contact,
   },

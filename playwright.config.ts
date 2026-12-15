@@ -47,6 +47,10 @@ export default defineConfig({
       SITE_URL: e2eSite,
       ALLOW_INDEXING: "true",
       SHOW_CONTENT_PLACEHOLDERS: mode === "review" ? "true" : "false",
+      E2E_MODE: mode,
+      // The suite shares one server and one address, so the production limit of 8
+      // would turn later validation checks into 429s. Production keeps the default.
+      ENQUIRY_RATE_LIMIT: "1000",
       ENQUIRY_DEV_SIMULATE: "",
       RESEND_API_KEY: "",
       ENQUIRY_FROM_EMAIL: "",

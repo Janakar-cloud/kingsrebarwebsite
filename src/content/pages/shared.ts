@@ -4,7 +4,7 @@ import { routes } from "../routes";
 export const enquiryCta = {
   eyebrow: "Enquiries",
   heading: "Tell us about your project",
-  body: "Share your project requirements with Kings Rebar. The team can review your enquiry and confirm whether its detailing or estimation services are a fit.",
+  body: "Share the project drawings and requirements. Kings Rebar will review the enquiry and confirm whether it can help with detailing or estimation.",
   label: "Make an enquiry",
   href: routes.contact,
 } as const;

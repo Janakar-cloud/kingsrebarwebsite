@@ -3,6 +3,7 @@ import Script from "next/script";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StorySeal } from "@/components/layout/StorySeal";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { allowIndexing, siteUrl } from "@/config/env";
 import { fontVariables } from "@/config/fonts";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={site.language} className={fontVariables} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <SiteHeader />
+        <StorySeal />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

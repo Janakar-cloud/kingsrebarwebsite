@@ -77,7 +77,7 @@ test.describe("content that the client approved", () => {
     await expect(page.getByRole("heading", { name: "Rebar Detailer" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Rebar Estimator" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Junior Detailer / Trainee" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "info@kingsrebar.com" })).toBeVisible();
+    await expect(page.locator("#main-content").getByRole("link", { name: "info@kingsrebar.com" })).toBeVisible();
   });
 
   test("about page no longer contains the removed Approach section", async ({ page }) => {
@@ -86,10 +86,9 @@ test.describe("content that the client approved", () => {
     await expect(page.getByRole("heading", { name: "The team" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Where we work" })).toBeVisible();
     await expect(page.locator("#approach-heading")).toHaveCount(0);
-    const team = page.getByRole("list", { name: "Team members" });
-    await expect(team.getByRole("listitem", { name: /K\. Mukunthan/ })).toBeVisible();
-    await expect(team.getByRole("listitem", { name: /Panel Head/ })).toBeVisible();
-    await expect(team.getByRole("listitem", { name: /Bala Mani/ })).toBeVisible();
+    const team = page.getByRole("region", { name: "Team members slider" });
+    await expect(team.getByText("Mukunthan K").first()).toBeVisible();
+    await expect(team.getByText("Tilt-Up Panels Head").first()).toBeVisible();
     await expect(page.getByText("12 years 8 months")).toHaveCount(0);
   });
 

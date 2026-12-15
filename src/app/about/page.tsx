@@ -18,7 +18,7 @@ import styles from "./about.module.css";
 export const metadata = pageMetadata(about.meta, routes.about, { absoluteTitle: true });
 
 export default function AboutPage() {
-  const { history, founder, model, achievement, commitment, memberships, people, locations, cta } = about;
+  const { history, founder, cofounder, model, achievement, commitment, memberships, people, locations, cta } = about;
 
   return (
     <>
@@ -57,6 +57,31 @@ export default function AboutPage() {
           <Reveal variant="clip" className={styles.copy}>
             <Paragraphs value={history.paragraphs} />
           </Reveal>
+        </div>
+      </Section>
+
+      <Section labelledBy="cofounder-heading">
+        <div className={styles.cofounder}>
+          <figure className={styles.portrait}>
+            <Image
+              src={cofounder.image.src}
+              alt={cofounder.image.alt}
+              width={cofounder.image.width}
+              height={cofounder.image.height}
+              sizes="(min-width: 56rem) 28rem, 92vw"
+              className={styles.photo}
+              style={cofounder.image.objectPosition ? { objectPosition: cofounder.image.objectPosition } : undefined}
+            />
+          </figure>
+          <div className={styles.cofounderCopy}>
+            <p className="eyebrow">{cofounder.role}</p>
+            <h2 id="cofounder-heading" className={styles.draw}>
+              {cofounder.name}
+            </h2>
+            <Reveal variant="clip">
+              <Paragraphs value={cofounder.paragraphs} />
+            </Reveal>
+          </div>
         </div>
       </Section>
 

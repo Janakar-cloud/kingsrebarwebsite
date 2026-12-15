@@ -48,14 +48,14 @@ const site = {
   },
   social: [
     {
-      label: "LinkedIn Profile",
+      label: "LinkedIn",
       url: "https://www.linkedin.com/company/kings-rebar-private-limited/posts/?feedView=all",
     },
   ],
   analytics: null,
   enquiry: {
     topics: ["Project enquiry", "Careers", "Other"],
-    privacyNotice: "Your enquiry is sent by email to info@kingsrebar.com so the Kings Rebar team can reply. We use the details you submit only to respond to this enquiry. To ask for your information to be deleted, email info@kingsrebar.com.",
+    privacyNotice: "Your enquiry is sent by email to info@kingsrebar.com so the Kings Rebar team can reply. The details are used only to reply to this enquiry. To ask for them to be deleted, email info@kingsrebar.com.",
     successHeading: "Thank you, your enquiry has been received",
     successMessage: "The team will review your enquiry and follow up if it can assist.",
     failureMessage: "Something went wrong. Your details are still in the form, so you can try again.",
@@ -79,14 +79,14 @@ function contentSecurityPolicy() {
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${analytics ? ` ${analytics}` : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob:",
+    "img-src 'self' data: blob:",
     "font-src 'self'",
     `connect-src 'self'${analytics ? ` ${analytics}` : ""}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "upgrade-insecure-requests",
+    ...(process.env.E2E_MODE ? [] : ["upgrade-insecure-requests"]),
   ];
   return directives.join("; ");
 }

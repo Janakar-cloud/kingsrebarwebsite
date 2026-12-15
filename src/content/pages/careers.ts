@@ -11,9 +11,9 @@ export const careers = {
   } satisfies PageMeta,
   title: "Build your career at Kings Rebar",
   intro:
-    "At Kings Rebar Private Limited, we believe that our people are our greatest strength. We are always looking for skilled, motivated, and passionate professionals to join our growing team.",
+    "Kings Rebar Private Limited hires detailers, estimators, and trainees. The work includes projects for clients in the United States and the United Kingdom.",
   summary:
-    "Kings Rebar hires detailers, estimators, and trainees, and offers a supportive workplace with exposure to US and UK projects.",
+    "Kings Rebar hires detailers, estimators, and trainees, and the work includes projects for clients in the United States and the United Kingdom.",
   heroImage: {
     src: "/images/kr-careers.jpg",
     alt: "A person annotating a reinforcement drawing beside a tablet showing a structural model",
@@ -24,14 +24,14 @@ export const careers = {
   why: {
     heading: "Why work with us",
     paragraphs: [
-      "We offer a supportive work environment, opportunities to learn, and exposure to international projects in the US and UK construction industry.",
+      "The workplace includes training on the work, and projects for clients in the United States and the United Kingdom.",
     ],
     points: [
-      "Work on international projects (US and UK clients)",
-      "Professional and friendly work environment",
-      "Opportunity to enhance technical skills",
-      "Long-term career growth",
-      "Supportive management and team culture",
+      "Projects for clients in the United States and the United Kingdom",
+      "A professional workplace",
+      "Training in detailing and estimation",
+      "Room to stay and grow in the role",
+      "Support from the team and from management",
     ],
     backdrop: {
       src: "/images/careers-development.jpg",
@@ -43,7 +43,7 @@ export const careers = {
   },
   openings: {
     heading: "Current openings",
-    intro: "We are currently hiring for the following positions:",
+    intro: "The company is hiring for these roles.",
     roles: [
       {
         title: "Rebar Detailer",
@@ -60,7 +60,7 @@ export const careers = {
           "Experience in rebar estimation and quantity take-offs",
           "Knowledge of construction drawings",
           "Ability to prepare accurate estimation reports",
-          "Familiarity with international standards is a plus",
+          "Familiarity with project standards is useful",
         ],
       },
       {
@@ -78,19 +78,19 @@ export const careers = {
   },
   locations: {
     heading: "Locations",
-    intro: "Our branch offices are located across Tamil Nadu:",
+    intro: "The offices are in Tamil Nadu.",
     offices: branches.map((branch) => branch.title),
   },
   apply: {
     heading: "How to apply",
-    body: "Interested candidates can send their resume to info@kingsrebar.com, or contact us through the contact page.",
+    body: "Send a resume to info@kingsrebar.com, or use the contact page.",
     email: site.contact.email,
     equalOpportunity:
-      "Kings Rebar Private Limited is an equal opportunity employer. We value diversity and are committed to creating an inclusive workplace for all employees.",
+      "Kings Rebar Private Limited is an equal opportunity employer. The company values diversity and is committed to an inclusive workplace.",
   },
   cta: {
     heading: "Ask about opportunities",
-    body: "Send your resume to info@kingsrebar.com, or tell us about your interest through the contact page.",
+    body: "Send a resume to info@kingsrebar.com, or use the contact page.",
     label: "Ask about careers",
     href: `${routes.contact}?topic=Careers`,
   },

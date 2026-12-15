@@ -5,7 +5,6 @@ import { Text } from "@/components/content/Pending";
 import { RebarLayer } from "@/components/graphics/RebarField";
 import { ButtonLink } from "@/components/ui/Button";
 import { home } from "@/content/pages/home";
-import { site } from "@/content/site";
 import { isApproved } from "@/content/types";
 import styles from "./HomeHero.module.css";
 
@@ -22,7 +21,21 @@ export function HomeHero() {
   return (
     <section className={`${styles.hero} grain`} data-tone="dark" aria-labelledby="home-title">
       <div className={styles.layers} aria-hidden="true">
-        {isApproved(hero.image) ? (
+        {isApproved(hero.scene) ? (
+          <div className={styles.layer} data-enter="settle">
+            <div className={`${styles.depth} ${styles.photoDepth}`}>
+              <Image
+                src={hero.scene.src}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className={styles.photo}
+                style={hero.scene.objectPosition ? { objectPosition: hero.scene.objectPosition } : undefined}
+              />
+            </div>
+          </div>
+        ) : isApproved(hero.image) ? (
           <div className={styles.layer} data-enter="settle">
             <div className={`${styles.depth} ${styles.photoDepth}`}>
               <Image
@@ -58,19 +71,6 @@ export function HomeHero() {
         <div className={styles.shade} />
       </div>
 
-      {isApproved(site.assets.mark) && (
-        <div className={styles.seal} aria-hidden="true" data-enter="settle" style={enter(2)}>
-          <Image
-            src={site.assets.mark.src}
-            alt=""
-            width={site.assets.mark.width}
-            height={site.assets.mark.height}
-            sizes="140px"
-            priority
-          />
-        </div>
-      )}
-
       <div className={`container ${styles.content}`}>
         <div className={styles.heading}>
           <h1 id="home-title" className={styles.title}>
@@ -93,12 +93,14 @@ export function HomeHero() {
         <div className={styles.footer}>
           <div className={styles.lead} data-enter="" style={enter(4)}>
             <Text value={hero.intro} fallback={hero.summary} className="lead" />
+            <p className={styles.note}>{hero.caption}</p>
           </div>
           <div className={styles.actions} data-enter="" style={enter(5)}>
             <ButtonLink href={hero.primaryCta.href} size="lg" arrow>
               {hero.primaryCta.label}
             </ButtonLink>
-            <ButtonLink href={hero.secondaryCta.href} size="lg" variant="secondary">
+            <span className={styles.rule} aria-hidden="true" />
+            <ButtonLink href={hero.secondaryCta.href} size="lg" variant="ghost">
               {hero.secondaryCta.label}
             </ButtonLink>
           </div>

@@ -60,6 +60,13 @@
   height: var(--header-height);
 }
 
+@media (min-width: 64rem) {
+  .bar {
+    /* Clears the story mark, which sits on the right edge of the header. */
+    padding-right: 5.25rem;
+  }
+}
+
 .actions {
   display: flex;
   align-items: center;

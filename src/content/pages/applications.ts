@@ -5,7 +5,7 @@ export const applications = {
   meta: {
     title: "Industries and Project Markets | Kings Rebar",
     description:
-      "Kings Rebar details and estimates rebar for residential, commercial, industrial, and infrastructure projects in the US and UK.",
+      "Kings Rebar prepares rebar detailing and estimation for residential, commercial, industrial, and infrastructure projects in the United States and the United Kingdom.",
   } satisfies PageMeta,
   title: "Industries we serve",
   intro:
@@ -23,24 +23,24 @@ export const applications = {
   items: [
     {
       title: "Residential buildings",
-      description: "Rebar detailing and estimation for residential construction projects.",
+      description: "Rebar detailing and estimation for residential projects.",
     },
     {
       title: "Commercial projects",
-      description: "Rebar detailing and estimation for commercial construction projects.",
+      description: "Rebar detailing and estimation for commercial projects.",
     },
     {
       title: "Industrial structures",
-      description: "Rebar detailing and estimation for industrial construction projects.",
+      description: "Rebar detailing and estimation for industrial projects.",
     },
     {
       title: "Infrastructure projects",
-      description: "Rebar detailing and estimation for infrastructure construction projects.",
+      description: "Rebar detailing and estimation for infrastructure projects.",
     },
   ] satisfies ListItem[],
   cta: {
-    heading: "Working on a project?",
-    body: "Share the project location, scope, and the type of detailing or estimation support you need. Kings Rebar can review the enquiry and confirm whether it can assist.",
+    heading: "Tell us about your project",
+    body: "Share the project drawings and requirements. Kings Rebar will review the enquiry and confirm whether it can help with detailing or estimation.",
     label: "Make an enquiry",
     href: routes.contact,
   },

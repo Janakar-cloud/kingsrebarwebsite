@@ -5,11 +5,11 @@ export const contact = {
   meta: {
     title: "Contact Kings Rebar | Project and Career Enquiries",
     description:
-      "Contact Kings Rebar about rebar detailing, estimation, or career enquiries. Use the form or the company’s contact details.",
+      "Contact Kings Rebar about rebar detailing, estimation, or career enquiries. Use the form or the company's contact details.",
   } satisfies PageMeta,
   title: "Contact Kings Rebar",
   intro:
-    "At Kings Rebar Private Limited, we are always ready to assist you with your rebar detailing and estimation requirements. Get in touch to discuss your project or to know more about our services.",
+    "Contact Kings Rebar about rebar detailing, estimation, or a career. Use the form, or email info@kingsrebar.com.",
   summary:
     "Contact Kings Rebar about rebar detailing, estimation, or careers. Call, email info@kingsrebar.com, or use the form on this page.",
   heroImage: {
@@ -20,7 +20,7 @@ export const contact = {
     objectPosition: "50% 42%",
   } satisfies ImageAsset,
   formHeading: "Send us a message",
-  formIntro: "Have a project in mind? Fill out the form and our team will get back to you at the earliest.",
+  formIntro: "Send the details of a project, or ask about a role. The team replies by email.",
   detailsHeading: "Contact details",
   officesHeading: "Our locations",
   offices: [
@@ -29,7 +29,7 @@ export const contact = {
   ],
   closing: {
     heading: "Global clients",
-    body: "We proudly serve clients in the US and UK, delivering accurate and high-quality rebar detailing and estimation services that meet international standards.",
+    body: "Kings Rebar works with clients in the United States and the United Kingdom. Detailing and estimation are prepared from the drawings and requirements for each project.",
   },
   formUnavailable: "Online enquiries are not available yet.",
 } as const;
