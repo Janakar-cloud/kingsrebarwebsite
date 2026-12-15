@@ -30,7 +30,7 @@ export const about = {
   history: {
     heading: "Our story",
     paragraphs: [
-      "Kings Rebar Private Limited started with four detailers. The company now has more than 100 people and five branches in Tamil Nadu. The head office is in Aruppukottai.",
+      "Kings Rebar Private Limited started with four detailers. The company now has more than 100+ people and five branches in Tamil Nadu. The head office is in Aruppukottai.",
       "The company prepares rebar detailing and estimation from the drawings, specifications, and requirements supplied for each project. The work covers complex projects, and it is delivered to the agreed schedule.",
     ],
   },
@@ -86,14 +86,14 @@ export const about = {
     role: "Founder",
     image: {
       src: "/images/founder-ceo.jpg",
-      alt: "Portrait of K. Vigneshwaran, founder of Kings Rebar",
+      alt: "Portrait of K. Vigneshwaran, Founder of Kings Rebar",
       width: 1086,
       height: 1448,
     } satisfies ImageAsset,
   },
   cofounder: {
     name: "Mrs. Bala Mani A",
-    role: "Co-founder",
+    role: "Co-Founder",
     paragraphs: [
       "Mrs. Bala Mani has more than 20+ years of experience in rebar detailing and estimation. She is a founding member of Kings Rebar Private Limited, and she trained employees from the company's early years.",
       "Many of the people she trained are now team leaders and heads of departments.",
@@ -101,7 +101,7 @@ export const about = {
     ],
     image: {
       src: "/images/team/bala-mani.jpg",
-      alt: "Portrait of Mrs. Bala Mani A, co-founder of Kings Rebar",
+      alt: "Portrait of Mrs. Bala Mani A, Co-Founder of Kings Rebar",
       width: 935,
       height: 1024,
       objectPosition: "50% 18%",
@@ -112,10 +112,10 @@ export const about = {
     members: [
       {
         name: "Mukunthan K",
-        role: "GM and Estimation Head",
+        role: "GM / Estimation Head",
         image: {
           src: "/images/team/k-mukunthan.jpg",
-          alt: "Portrait of Mukunthan K, GM and estimation head at Kings Rebar",
+          alt: "Portrait of Mukunthan K, GM / Estimation Head at Kings Rebar",
           width: 682,
           height: 1024,
         } satisfies ImageAsset,
@@ -125,7 +125,7 @@ export const about = {
         role: "Tilt-Up Panels Head",
         image: {
           src: "/images/team/m-sarathkumar.jpg",
-          alt: "Portrait of Sarathkumar M, tilt-up panels head at Kings Rebar",
+          alt: "Portrait of Sarathkumar M, Tilt-Up Panels Head at Kings Rebar",
           width: 682,
           height: 1024,
         } satisfies ImageAsset,
@@ -135,7 +135,7 @@ export const about = {
         role: "Concrete Masonry Unit (CMU) Head",
         image: {
           src: "/images/team/thangaraj-k.jpg",
-          alt: "Portrait of Thangaraj K, concrete masonry unit head at Kings Rebar",
+          alt: "Portrait of Thangaraj K, Concrete Masonry Unit (CMU) Head at Kings Rebar",
           width: 769,
           height: 1024,
         } satisfies ImageAsset,
@@ -145,7 +145,7 @@ export const about = {
         role: "Concrete Head",
         image: {
           src: "/images/team/suriyakumar-d.jpg",
-          alt: "Portrait of Suriyakumar D, concrete head at Kings Rebar",
+          alt: "Portrait of Suriyakumar D, Concrete Head at Kings Rebar",
           width: 796,
           height: 1024,
         } satisfies ImageAsset,
@@ -155,7 +155,7 @@ export const about = {
         role: "Foundation Head",
         image: {
           src: "/images/team/m-santhosh.jpg",
-          alt: "Portrait of Santhosh M, foundation head at Kings Rebar",
+          alt: "Portrait of Santhosh M, Foundation Head at Kings Rebar",
           width: 799,
           height: 1024,
         } satisfies ImageAsset,
