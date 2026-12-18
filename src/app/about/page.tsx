@@ -86,7 +86,7 @@ export default function AboutPage() {
       </Section>
 
       <div className={styles.modelBand}>
-        <ModelScreen poster={model.src} video={model.video} />
+        <ModelScreen structures={model.structures} />
         <span className={styles.modelScrim} aria-hidden="true" />
 
         <Section labelledBy="achievement-heading" tone="dark">

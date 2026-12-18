@@ -22,17 +22,16 @@ export const home = {
       height: 720,
       objectPosition: "center 72%",
     } satisfies ImageAsset,
-    /** Illustrative hero scene: blueprint, laptop, and building. Not a Kings Rebar deliverable. */
-    scene: {
-      src: "/images/home-hero-dashboard.jpg",
+    /** Full hero artwork. The picture includes its own menu strip, which the page crops off. */
+    banner: {
+      src: "/images/home-hero-banner.jpeg",
       alt: "",
-      width: 1280,
-      height: 720,
-      objectPosition: "54% 64%",
+      width: 1600,
+      height: 764,
     } satisfies ImageAsset,
+    highlights: ["Rebar Detailing", "Quantity Take-off", "Cost Estimation", "BOQ Preparation"],
     primaryCta: { label: "Discuss a project", href: routes.contact },
     secondaryCta: { label: "Explore our services", href: routes.services },
-    caption: "Illustration. The laptop is not a Kings Rebar drawing or estimate.",
   },
   services: {
     heading: "What we do",

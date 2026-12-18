@@ -1,110 +1,55 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 
-import { Text } from "@/components/content/Pending";
-import { RebarLayer } from "@/components/graphics/RebarField";
 import { ButtonLink } from "@/components/ui/Button";
 import { home } from "@/content/pages/home";
-import { isApproved } from "@/content/types";
 import styles from "./HomeHero.module.css";
 
-const enter = (index: number) => ({ "--enter-index": index }) as CSSProperties;
-
-/**
- * Entrance sequence: the visual layers settle first, the headline rises line
- * by line, then the supporting copy and actions follow. CSS only; the final
- * state is the default state, so nothing depends on JavaScript.
- */
+/** The banner artwork, with every caption set as text so it can be edited. */
 export function HomeHero() {
-  const { hero, titleLines, taglineLines } = home;
+  const { hero, taglineLines, titleLines } = home;
+  const [firstLine, secondLine] = titleLines;
 
   return (
-    <section className={`${styles.hero} grain`} data-tone="dark" aria-labelledby="home-title">
-      <div className={styles.layers} aria-hidden="true">
-        {isApproved(hero.scene) ? (
-          <div className={styles.layer} data-enter="settle">
-            <div className={`${styles.depth} ${styles.photoDepth}`}>
-              <Image
-                src={hero.scene.src}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className={styles.photo}
-                style={hero.scene.objectPosition ? { objectPosition: hero.scene.objectPosition } : undefined}
-              />
-            </div>
-          </div>
-        ) : isApproved(hero.image) ? (
-          <div className={styles.layer} data-enter="settle">
-            <div className={`${styles.depth} ${styles.photoDepth}`}>
-              <Image
-                src={hero.image.src}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className={styles.photo}
-                style={hero.image.objectPosition ? { objectPosition: hero.image.objectPosition } : undefined}
-              />
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className={styles.layer} data-enter="settle">
-              <div className={`${styles.depth} ${styles.far}`}>
-                <RebarLayer layer="far" className={styles.svg} />
-              </div>
-            </div>
-            <div className={styles.layer} data-enter="settle" style={enter(1)}>
-              <div className={`${styles.depth} ${styles.mid}`}>
-                <RebarLayer layer="mid" className={styles.svg} />
-              </div>
-            </div>
-            <div className={styles.layer} data-enter="settle" style={enter(2)}>
-              <div className={`${styles.depth} ${styles.near}`}>
-                <RebarLayer layer="near" className={styles.svg} />
-              </div>
-            </div>
-          </>
-        )}
-        <div className={styles.shade} />
+    <section className={styles.hero} data-tone="dark" aria-labelledby="home-title">
+      <svg className={styles.defs} aria-hidden="true">
+        <mask id="home-hero-cut" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+          <linearGradient id="home-hero-building-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="white" />
+            <stop offset="0.7" stop-color="white" />
+            <stop offset="0.78" stop-color="black" />
+            <stop offset="1" stop-color="black" />
+          </linearGradient>
+          <rect width="1" height="1" fill="url(#home-hero-building-fade)" />
+        </mask>
+      </svg>
+      <Image src={hero.banner.src} alt="" fill priority sizes="100vw" className={`${styles.art} ${styles.base}`} />
+      <div className={styles.building} aria-hidden="true">
+        <div className={styles.pane}>
+          <Image src={hero.banner.src} alt="" fill sizes="70vw" className={styles.art} />
+        </div>
       </div>
-
-      <div className={`container ${styles.content}`}>
-        <div className={styles.heading}>
-          <h1 id="home-title" className={styles.title}>
-            <span className={styles.line}>
-              <span data-enter="line" style={enter(1)}>
-                {titleLines[0]}
-              </span>
-            </span>{" "}
-            <span className={styles.line}>
-              <span data-enter="line" style={enter(2)} className={styles.outline}>
-                {titleLines[1]}
-              </span>
-            </span>
-          </h1>
-          <p className={styles.tagline} data-enter="" style={enter(3)}>
-            <span>{taglineLines[0]}</span>
-            <span>{taglineLines[1]}</span>
-          </p>
-        </div>
-        <div className={styles.footer}>
-          <div className={styles.lead} data-enter="" style={enter(4)}>
-            <Text value={hero.intro} fallback={hero.summary} className="lead" />
-            <p className={styles.note}>{hero.caption}</p>
-          </div>
-          <div className={styles.actions} data-enter="" style={enter(5)}>
-            <ButtonLink href={hero.primaryCta.href} size="lg" arrow>
-              {hero.primaryCta.label}
-            </ButtonLink>
-            <span className={styles.rule} aria-hidden="true" />
-            <ButtonLink href={hero.secondaryCta.href} size="lg" variant="ghost">
-              {hero.secondaryCta.label}
-            </ButtonLink>
-          </div>
-        </div>
+      <h1 id="home-title" className={styles.title}>
+        <span className={styles.kings}>{firstLine}</span> <span className={styles.rebar}>{secondLine}</span>
+      </h1>
+      <p className={styles.tagline}>
+        {taglineLines.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </p>
+      <ul className={styles.highlights}>
+        {hero.highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <p className={styles.note}>{hero.intro}</p>
+      <div className={styles.actions}>
+        <ButtonLink href={hero.primaryCta.href} arrow className={styles.discuss}>
+          {hero.primaryCta.label}
+        </ButtonLink>
+        <span className={styles.divider} aria-hidden="true" />
+        <ButtonLink href={hero.secondaryCta.href} variant="ghost" className={styles.explore}>
+          {hero.secondaryCta.label}
+        </ButtonLink>
       </div>
     </section>
   );

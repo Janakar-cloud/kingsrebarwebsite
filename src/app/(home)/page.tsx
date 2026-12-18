@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { home } from "@/content/pages/home";
 import { navigation, routes } from "@/content/routes";
 import { pageMetadata } from "@/lib/seo";
-import { HomeHero } from "./HomeHero";
+import { KingsRebarHero } from "@/components/KingsRebarHero";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata(home.meta, routes.home, { absoluteTitle: true });
@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <>
       <OrganizationJsonLd />
-      <HomeHero />
+      <KingsRebarHero />
 
       <Section labelledBy="services-heading">
         <div className="stack-lg">

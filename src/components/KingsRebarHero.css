@@ -1,0 +1,56 @@
+.krh {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: #03101c;
+}
+
+/*
+ * The banner is 1600×764 and includes a 96px menu strip.
+ * The frame shows the remaining 668px so the whole artwork stays visible
+ * under the site header, edge to edge with the rest of the page.
+ */
+.krh-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 668;
+  overflow: hidden;
+}
+
+.krh-art {
+  position: absolute;
+  left: 0;
+  top: calc(-100% * 96 / 668);
+  width: 100%;
+  height: calc(100% * 764 / 668);
+}
+
+.krh-banner {
+  object-fit: fill;
+}
+
+.krh-hit {
+  position: absolute;
+  z-index: 1;
+  display: block;
+}
+
+.krh-hit-discuss {
+  left: 58.4%;
+  top: 87.4%;
+  width: 13.4%;
+  height: 7%;
+  border-radius: 999px;
+}
+
+.krh-hit-explore {
+  left: 73.2%;
+  top: 89.2%;
+  width: 13.2%;
+  height: 6.2%;
+}
+
+.krh-hit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

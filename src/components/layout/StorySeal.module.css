@@ -15,6 +15,20 @@
     0 0 0 1px rgb(224 103 47 / 0.22),
     0 18px 40px rgb(11 15 18 / 0.4);
   text-decoration: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.seal[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.seal[data-placed="true"]:not([data-dragging="true"]) {
+  transition:
+    left 180ms var(--ease-out),
+    top 180ms var(--ease-out);
 }
 
 .hit {
@@ -31,6 +45,8 @@
   width: 100%;
   height: auto;
   filter: brightness(1.12);
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .seal:hover,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import styles from "./about.module.css";
 
@@ -22,6 +22,8 @@ type TeamSliderProps = {
 
 const CARD_WIDTH = 320; // px
 const CARD_GAP = 24; // px
+const SCROLL_SPEED = 36; // px per second
+const CLONE_COUNT = 3;
 
 export function TeamSlider({ members }: TeamSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -30,37 +32,82 @@ export function TeamSlider({ members }: TeamSliderProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; scrollLeft: number } | null>(null);
   const [cardWidth, setCardWidth] = useState(CARD_WIDTH);
-  const [cardsPerView, setCardsPerView] = useState(3);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const indexRef = useRef(0);
+  const pausedRef = useRef(false);
   const targetRef = useRef<number | null>(null);
   const settleTimer = useRef<number | undefined>(undefined);
-  const scrollAnimationRef = useRef<{ frameId: number; isScrolling: boolean }>({
-    frameId: 0,
-    isScrolling: false,
-  });
-  const [hoveredArrow, setHoveredArrow] = useState<"prev" | "next" | null>(null);
 
   useEffect(() => {
     indexRef.current = currentIndex;
   }, [currentIndex]);
 
-  // Calculate responsive card width and cards per view
+  const paddingLeft = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    return Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  }, []);
+
+  const loopWidth = useCallback(() => {
+    const track = trackRef.current;
+    const firstReal = track?.children[CLONE_COUNT] as HTMLElement | undefined;
+    const firstTrailingClone = track?.children[CLONE_COUNT + members.length] as HTMLElement | undefined;
+    if (!firstReal || !firstTrailingClone) return 0;
+    return firstTrailingClone.offsetLeft - firstReal.offsetLeft;
+  }, [members.length]);
+
+  const nearestMemberIndex = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const pad = paddingLeft();
+    const cards = Array.from(track.children) as HTMLElement[];
+    let nearest = CLONE_COUNT;
+    let best = Number.POSITIVE_INFINITY;
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.offsetLeft - pad - track.scrollLeft);
+      if (distance < best) {
+        best = distance;
+        nearest = index;
+      }
+    });
+    return Math.max(0, Math.min(members.length - 1, nearest - CLONE_COUNT));
+  }, [members.length, paddingLeft]);
+
+  const wrapScroll = useCallback(() => {
+    const track = trackRef.current;
+    const width = loopWidth();
+    if (!track || width <= 0) return;
+    const start = ((track.children[CLONE_COUNT] as HTMLElement | undefined)?.offsetLeft ?? 0) - paddingLeft();
+    if (track.scrollLeft >= start + width - 1) track.scrollLeft -= width;
+    else if (track.scrollLeft < start - 1) track.scrollLeft += width;
+  }, [loopWidth, paddingLeft]);
+
+  const scrollCardIntoPlace = useCallback(
+    (card: HTMLElement) => {
+      const track = trackRef.current;
+      if (!track) return;
+      track.scrollLeft = card.offsetLeft - paddingLeft();
+    },
+    [paddingLeft],
+  );
+
   useEffect(() => {
     const updateDimensions = () => {
-      if (!containerRef.current) return;
-      const containerWidth = containerRef.current.offsetWidth;
+      const container = containerRef.current;
+      const track = trackRef.current;
+      if (!container || !track) return;
+      const containerWidth = container.offsetWidth;
+      const trackStyle = getComputedStyle(track);
+      const padding =
+        (Number.parseFloat(trackStyle.paddingLeft) || 0) + (Number.parseFloat(trackStyle.paddingRight) || 0);
+      const gap = Number.parseFloat(trackStyle.columnGap || trackStyle.gap) || CARD_GAP;
 
-      if (containerWidth >= 1024) {
-        setCardWidth(340);
-        setCardsPerView(3);
-      } else if (containerWidth >= 768) {
-        setCardWidth(300);
-        setCardsPerView(2);
-      } else {
-        setCardWidth(containerWidth - 48); // full width minus padding
-        setCardsPerView(1);
-      }
+      let nextPerView = 1;
+      if (containerWidth >= 1024) nextPerView = 3;
+      else if (containerWidth >= 768) nextPerView = 2;
+
+      const fitWidth = (containerWidth - padding - gap * (nextPerView - 1)) / nextPerView;
+      setCardWidth(Math.max(160, fitWidth));
     };
 
     updateDimensions();
@@ -68,155 +115,70 @@ export function TeamSlider({ members }: TeamSliderProps) {
     return () => window.removeEventListener("resize", updateDimensions);
   }, []);
 
-  // Initialize scroll position for infinite loop
-  useEffect(() => {
+  useLayoutEffect(() => {
     const track = trackRef.current;
-    const card = track?.children[indexRef.current + 2] as HTMLElement | undefined;
+    const card = track?.children[indexRef.current + CLONE_COUNT] as HTMLElement | undefined;
     if (!track || !card) return;
-    track.scrollLeft = card.offsetLeft;
-  }, [cardWidth]);
+    scrollCardIntoPlace(card);
+  }, [cardWidth, scrollCardIntoPlace]);
 
-  // Auto-scroll on arrow hover - using refs for stable tracking
-  useEffect(() => {
-    if (!hoveredArrow || !trackRef.current) return;
-
-    const track = trackRef.current;
-    const scrollStep = 4;
-    const direction = hoveredArrow === "next" ? 1 : -1;
-
-    scrollAnimationRef.current.isScrolling = true;
-
-    const animateScroll = () => {
-      if (!scrollAnimationRef.current.isScrolling || !trackRef.current || hoveredArrow === null) {
-        return;
-      }
-
-      const trackEl = trackRef.current;
-      const maxScroll = trackEl.scrollWidth - trackEl.clientWidth;
-      const newScrollLeft = trackEl.scrollLeft + direction * scrollStep;
-
-      // Check bounds - stop at edges
-      if (newScrollLeft <= 0 || newScrollLeft >= maxScroll) {
-        scrollAnimationRef.current.isScrolling = false;
-        return;
-      }
-
-      trackEl.scrollLeft = newScrollLeft;
-      scrollAnimationRef.current.frameId = requestAnimationFrame(animateScroll);
-    };
-
-    scrollAnimationRef.current.frameId = requestAnimationFrame(animateScroll);
-
-    return () => {
-      scrollAnimationRef.current.isScrolling = false;
-      if (scrollAnimationRef.current.frameId) {
-        cancelAnimationFrame(scrollAnimationRef.current.frameId);
-      }
-    };
-  }, [hoveredArrow]);
-
-  // Scroll sync for drag end detection and infinite loop
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    let scrollTimeout: number;
-    const handleScroll = () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = window.setTimeout(() => {
-        if (targetRef.current !== null) return;
-        if (!isDragging) {
-          // Infinite loop logic
-          const cardWithGap = cardWidth + CARD_GAP;
-          const maxScroll = track.scrollWidth - track.clientWidth;
-          const scrollLeft = track.scrollLeft;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let last = performance.now();
 
-          // If at the end clones, jump to start clones
-          if (scrollLeft >= maxScroll - cardWithGap) {
-            track.scrollLeft = 2 * cardWithGap;
-            setCurrentIndex(0);
-          }
-          // If at the start clones, jump to end clones
-          else if (scrollLeft <= cardWithGap) {
-            track.scrollLeft = maxScroll - 3 * cardWithGap;
-            setCurrentIndex(members.length - 1);
-          }
-          // Otherwise update current index based on scroll position
-          else {
-            const cards = Array.from(track.children) as HTMLElement[];
-            let nearest = 0;
-            let best = Number.POSITIVE_INFINITY;
-            cards.forEach((child, index) => {
-              const distance = Math.abs(child.offsetLeft - scrollLeft);
-              if (distance < best) {
-                best = distance;
-                nearest = index;
-              }
-            });
-            const clampedIndex = Math.max(0, Math.min(members.length - 1, nearest - 2));
-            if (clampedIndex !== currentIndex) setCurrentIndex(clampedIndex);
-          }
+    const tick = (now: number) => {
+      const elapsed = Math.min(48, now - last);
+      last = now;
+      if (!pausedRef.current && !motion.matches && targetRef.current === null) {
+        track.scrollLeft += (SCROLL_SPEED * elapsed) / 1000;
+        wrapScroll();
+        const nextIndex = nearestMemberIndex();
+        if (nextIndex !== indexRef.current) {
+          indexRef.current = nextIndex;
+          setCurrentIndex(nextIndex);
         }
-      }, 150);
+      }
+      frame = requestAnimationFrame(tick);
     };
 
-    track.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      track.removeEventListener("scroll", handleScroll);
-      clearTimeout(scrollTimeout);
-    };
-  }, [cardWidth, currentIndex, isDragging, members.length]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [cardWidth, nearestMemberIndex, wrapScroll]);
 
-  // Clone first and last cards for infinite scroll effect
   const clonedMembers = [
-    ...members.slice(-2), // last 2 for prepend
+    ...members.slice(-CLONE_COUNT),
     ...members,
-    ...members.slice(0, 2), // first 2 for append
+    ...members.slice(0, CLONE_COUNT),
   ];
 
-  const totalCards = clonedMembers.length;
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      const card = track?.children[index + CLONE_COUNT] as HTMLElement | undefined;
+      if (!track || !card) return;
+      const left = card.offsetLeft - paddingLeft();
+      targetRef.current = left;
+      window.clearTimeout(settleTimer.current);
+      settleTimer.current = window.setTimeout(() => {
+        const current = trackRef.current;
+        if (!current || targetRef.current === null) return;
+        if (Math.abs(current.scrollLeft - targetRef.current) > 2) current.scrollLeft = targetRef.current;
+        targetRef.current = null;
+      }, 700);
+      track.scrollTo({ left, behavior: "smooth" });
+      setCurrentIndex(index);
+    },
+    [paddingLeft],
+  );
 
-  // Smooth scroll to index
-  const scrollToIndex = useCallback((index: number) => {
-    const track = trackRef.current;
-    const card = track?.children[index + 2] as HTMLElement | undefined;
-    if (!track || !card) return;
-    const left = card.offsetLeft;
-    targetRef.current = left;
-    window.clearTimeout(settleTimer.current);
-    settleTimer.current = window.setTimeout(() => {
-      const current = trackRef.current;
-      if (!current || targetRef.current === null) return;
-      if (Math.abs(current.scrollLeft - targetRef.current) > 2) current.scrollLeft = targetRef.current;
-      targetRef.current = null;
-    }, 700);
-    track.scrollTo({ left, behavior: "smooth" });
-    setCurrentIndex(index);
-  }, []);
-
-  // Next/Previous
-  const goNext = useCallback(() => {
-    scrollToIndex((currentIndex + 1) % members.length);
-  }, [currentIndex, members.length, scrollToIndex]);
-
-  const goPrev = useCallback(() => {
-    scrollToIndex((currentIndex - 1 + members.length) % members.length);
-  }, [currentIndex, members.length, scrollToIndex]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goPrev, goNext]);
-
-  // Mouse drag handling
   const handleMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
     if ((e.target as HTMLElement).closest("button")) return;
+    pausedRef.current = true;
     setIsDragging(true);
     const track = trackRef.current;
     if (track) {
@@ -228,24 +190,22 @@ export function TeamSlider({ members }: TeamSliderProps) {
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || !dragStart || !trackRef.current) return;
     const deltaX = dragStart.x - e.clientX;
-    trackRef.current!.scrollLeft = dragStart.scrollLeft + deltaX;
+    trackRef.current.scrollLeft = dragStart.scrollLeft + deltaX;
+    wrapScroll();
   };
 
   const handleMouseUp = () => {
     if (!isDragging || !dragStart || !trackRef.current) return;
-    const track = trackRef.current;
-    const cardWithGap = cardWidth + CARD_GAP;
-    const scrollLeft = track.scrollLeft;
-    const nearestIndex = Math.round((scrollLeft - 2 * cardWithGap) / cardWithGap);
-    const clampedIndex = Math.max(0, Math.min(members.length - 1, nearestIndex));
-    scrollToIndex(clampedIndex);
+    wrapScroll();
+    scrollToIndex(nearestMemberIndex());
     setIsDragging(false);
     setDragStart(null);
+    pausedRef.current = false;
   };
 
-  // Touch handling
   const handleTouchStart = (e: React.TouchEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
+    pausedRef.current = true;
     const track = trackRef.current;
     if (track) {
       setTouchStart(e.touches[0].clientX);
@@ -256,19 +216,17 @@ export function TeamSlider({ members }: TeamSliderProps) {
   const handleTouchMove = (e: React.TouchEvent) => {
     if (touchStart === null || !dragStart || !trackRef.current) return;
     const deltaX = dragStart.x - e.touches[0].clientX;
-    trackRef.current!.scrollLeft = dragStart.scrollLeft + deltaX;
+    trackRef.current.scrollLeft = dragStart.scrollLeft + deltaX;
+    wrapScroll();
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
+  const handleTouchEnd = () => {
     if (touchStart === null || !trackRef.current) return;
-    const track = trackRef.current;
-    const cardWithGap = cardWidth + CARD_GAP;
-    const scrollLeft = track.scrollLeft;
-    const nearestIndex = Math.round((scrollLeft - 2 * cardWithGap) / cardWithGap);
-    const clampedIndex = Math.max(0, Math.min(members.length - 1, nearestIndex));
-    scrollToIndex(clampedIndex);
+    wrapScroll();
+    scrollToIndex(nearestMemberIndex());
     setTouchStart(null);
     setDragStart(null);
+    pausedRef.current = false;
   };
 
   return (
@@ -285,33 +243,6 @@ export function TeamSlider({ members }: TeamSliderProps) {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Navigation Arrows */}
-      <button
-        className={`${styles.navArrow} ${styles.prev}`}
-        onClick={goPrev}
-        aria-label="Previous team member"
-        disabled={isDragging}
-        onMouseEnter={() => setHoveredArrow("prev")}
-        onMouseLeave={() => setHoveredArrow(null)}
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-      </button>
-      <button
-        className={`${styles.navArrow} ${styles.next}`}
-        onClick={goNext}
-        aria-label="Next team member"
-        disabled={isDragging}
-        onMouseEnter={() => setHoveredArrow("next")}
-        onMouseLeave={() => setHoveredArrow(null)}
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 18l6-6-6-6" />
-        </svg>
-      </button>
-
-      {/* Slider Track - Native Scroll */}
       <div
         className={styles.sliderTrack}
         ref={trackRef}
@@ -319,16 +250,26 @@ export function TeamSlider({ members }: TeamSliderProps) {
         aria-label="Team members"
         style={{
           gap: CARD_GAP,
-        } as React.CSSProperties}
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            scrollToIndex((currentIndex + 1) % members.length);
+          }
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            scrollToIndex((currentIndex - 1 + members.length) % members.length);
+          }
+        }}
       >
         {clonedMembers.map((member, index) => (
           <figure
             key={`${member.name}-${index}`}
-            className={`${styles.sliderCard} ${index === currentIndex + 2 ? styles.active : ''} ${index === currentIndex + 1 || index === currentIndex + 3 ? styles.adjacent : ''}`}
+            className={`${styles.sliderCard} ${index === currentIndex + CLONE_COUNT ? styles.active : ""} ${index === currentIndex + CLONE_COUNT - 1 || index === currentIndex + CLONE_COUNT + 1 ? styles.adjacent : ""}`}
             style={{
               width: cardWidth,
               flexShrink: 0,
-            } as React.CSSProperties}
+            }}
           >
             <div className={styles.cardInner}>
               <div className={styles.imageWrapper}>
@@ -357,12 +298,11 @@ export function TeamSlider({ members }: TeamSliderProps) {
         ))}
       </div>
 
-      {/* Navigation Dots */}
       <div className={styles.dotsContainer} aria-label="Slide navigation">
         {members.map((_, index) => (
           <button
             key={index}
-            className={`${styles.dot} ${index === currentIndex ? styles.active : ''}`}
+            className={`${styles.dot} ${index === currentIndex ? styles.active : ""}`}
             onClick={() => scrollToIndex(index)}
             aria-label={`Go to slide ${index + 1}`}
             aria-current={index === currentIndex ? "true" : undefined}

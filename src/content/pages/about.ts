@@ -26,7 +26,41 @@ export const about = {
     width: 1280,
     height: 720,
     video: "/videos/about-rebar-model.mp4",
-  } satisfies ImageAsset & { video: string },
+    structures: [
+      {
+        label: "Frame",
+        src: "/images/about-rebar-model.jpg",
+        alt: "Illustrative monitor view of a colorful 3D rebar building frame",
+        width: 1280,
+        height: 720,
+        video: "/videos/about-rebar-model.mp4",
+      },
+      {
+        label: "Tilt-up panel",
+        src: "/images/structure-tiltup.jpg",
+        alt: "Illustrative monitor view of a colorful 3D tilt-up wall panel cage",
+        width: 1280,
+        height: 720,
+      },
+      {
+        label: "Masonry wall",
+        src: "/images/structure-masonry.jpg",
+        alt: "Illustrative monitor view of a masonry wall with colorful reinforcing bars",
+        width: 1280,
+        height: 720,
+      },
+      {
+        label: "Foundation",
+        src: "/images/structure-foundation.jpg",
+        alt: "Illustrative monitor view of a colorful 3D foundation rebar mat",
+        width: 1280,
+        height: 720,
+      },
+    ],
+  } satisfies ImageAsset & {
+    video: string;
+    structures: readonly (ImageAsset & { label: string; video?: string })[];
+  },
   history: {
     heading: "Our story",
     paragraphs: [
